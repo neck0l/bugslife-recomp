@@ -1,0 +1,9 @@
+[title]
+name = "A Bug's Life"
+executable = "BugsLifeRecomp"
+window_title = "A Bug's Life Recompiled"
+version_file = "VERSION"
+
+[build]
+static_overlays = true
+bios_stems = ["OpenBIOS", "SCPH5501"]

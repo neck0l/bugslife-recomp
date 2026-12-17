@@ -1,0 +1,82 @@
+# Disc images, extracted game data, saves
+*.chd
+*.CHD
+*.bin
+*.BIN
+*.cue
+*.CUE
+*.iso
+*.ISO
+*.img
+*.IMG
+*.sub
+*.SUB
+*.mcd
+*.MCD
+*.mcr
+*.sav
+*.psxrpl
+*.pst
+analysis/
+disc/
+saves/
+
+# BIOS images
+bios/
+*scph*
+*SCPH*
+*.rom
+*.ROM
+
+# Generated code and build output
+build/
+generated/
+*overlays_static*.c
+*.o
+*.obj
+*.a
+*.lib
+
+# Binaries, captures, runtime output
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.wav
+*.WAV
+*.png
+*.PNG
+dist/
+dist_test/
+runs/
+logs/
+cache/
+overlay_captures.json*
+psx_freeze_heartbeat.json
+psx_last_run_report.json
+diagnostics-location.txt
+
+# Local working copies, toolchains, scratch data
+.cache/
+bugs-recomp/
+toolchain/
+research/
+aot_static_work*/
+aot_trial*/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# Local runtime config at repo root (may contain machine-specific paths)
+/settings.toml
+/bios.cfg
+/disc.cfg
+/keybinds.ini
+/input.ini
+
+# Local analysis/debug scratch tools
+tools/chdman/
+tools/dbg_*.py
+tools/desktop_capture_test.ps1
+tools/extract_psx_iso.py

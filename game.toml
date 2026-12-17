@@ -1,0 +1,43 @@
+[game]
+name = "A Bug's Life"
+id = "SLUS-01538"
+players = 2
+exe = "disc/SLUS_015.38"
+disc = "disc/ABugsLife.cue"
+load_address = "0x80010000"
+entry_pc = "0x8005F690"
+text_size = "0x00072800"
+stack_base = "0x801FFFF0"
+
+# Track 01 of the USA Rerelease dump (SLUS-01538).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "ABugsLife.bin"
+cue_name = "ABugsLife.cue"
+boot_exe = "SLUS_015.38"
+known_sizes = [720789216]
+known_md5 = ["b0cf20c523a858dd2d8d5bb2a1404731"]
+known_sha1 = ["0f07547e995851f84b1708bee7c85ce182565cc4"]
+known_crc32 = ["ed6e4cb9"]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "A Bug's Life Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "51c3531c15de5e5f10354fe7034024ad5b936bca9363fb9e80ecb1e398344d52"

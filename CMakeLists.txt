@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(BugsLifeRecomp C CXX)
+set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH "psxrecomp framework checkout")
+include("${PSXRECOMP_ROOT}/cmake/PsxTitle.cmake")
+psxrecomp_add_title()
