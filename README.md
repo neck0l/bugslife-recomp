@@ -75,6 +75,8 @@ powershell -ExecutionPolicy Bypass -File tools\stage_dist.ps1 `
 
 The build writes `build\release\BugsLifeRecomp.exe`; the staging step copies it to `dist\` together with the required MinGW DLLs, BIOS copies, `game.toml`, `settings.toml`, `bios.cfg`, `disc.cfg` and key maps. Run `dist\BugsLifeRecomp.exe` to boot straight into the game, or `dist\BugsLifeRecomp.exe --launcher` to open the settings/launcher UI.
 
+No Git? Download `bugslife-recomp-v0.1.0-alpha-src.zip` from the [v0.1.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.1.0-alpha) and unzip it instead of cloning.
+
 ## Controls
 
 | Action | Keyboard | Gamepad (SDL/Xbox layout) |
