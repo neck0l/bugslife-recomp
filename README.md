@@ -13,12 +13,13 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 - Cold boot through the recompiled SCPH-5501 BIOS to the title screen ("a bug's life - Press START button").
 - Intro FMVs (`DLOGO.STR`, `TT.STR`, `INTRO.STR`) with MDEC video and XA audio, plus the attract-mode demo loop when idle at the title.
 - Title -> "Flik's Journey" level select -> Training Level loading and gameplay, with D-pad movement, running animation and camera follow.
+- Level 1 gameplay and Memory Card save/load, verified by a full manual play-test of the release build. Training Level, Level 1, FMVs, audio, keyboard/gamepad controls and Memory Card save/load all work, and the game plays cleanly.
 - Non-silent stereo audio output (SPU/XA).
 - 21 code overlays statically compiled into 4,317 audited variants; ~99.98% native instruction execution on the verified route.
 
 **Not yet tested / known limits:**
 
-- Only the title screen, attract demo and Training Level have been played. Later levels, the ending, memory-card saves, two-player mode and most FMVs are untested.
+- Levels beyond Level 1 (the remaining later levels), the ending and two-player mode are still untested.
 - An OpenBIOS-only build stalls after the Disney Interactive FMV (see Technical Notes); the SCPH-5501 BIOS is required for the hang-free path.
 - Static overlay coverage is not proven exhaustive; uncovered code falls back to the interpreter at lower speed.
 - Pinned to the USA Rerelease disc revision listed below; other revisions are rejected.
