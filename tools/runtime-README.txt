@@ -25,7 +25,7 @@ Keyboard (keybinds.ini):
 Gamepad (input.ini): standard SDL/Xbox layout (left stick/D-pad move,
 A = Cross, B = Circle, X = Square, Y = Triangle, Start, Back).
 
-Status (v0.2.0-alpha)
+Status (v0.3.0-alpha)
 ---------------------
 Verified: boot to title, intro FMVs, audio, Flik's Journey level select,
 Training Level and Level 1 gameplay with movement input, and Memory Card

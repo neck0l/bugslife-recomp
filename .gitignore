@@ -49,6 +49,7 @@ generated/
 !docs/media/*.png
 dist/
 dist_eur/
+dist_usa_orig/
 dist_test/
 runs/
 logs/

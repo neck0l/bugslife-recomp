@@ -1,0 +1,11 @@
+[title]
+name = "A Bug's Life"
+id = "SCUS-94288"
+players = 2
+executable = "BugsLifeRecomp"
+window_title = "A Bug's Life Recompiled (USA Original)"
+version_file = "../../VERSION"
+
+[build]
+static_overlays = true
+bios_stems = ["OpenBIOS", "SCPH5501"]

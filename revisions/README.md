@@ -8,7 +8,7 @@ Additional disc revisions live in self-contained subprojects under `revisions/<s
 End users do not need to pick a revision folder. Pass the disc and matching retail
 BIOS to `tools\build.ps1`; it reads `SYSTEM.CNF` from the disc, chooses the revision,
 verifies the BIOS hash, builds the release executable and stages the runnable folder
-(`dist\` for `SLUS-01538`, `dist_eur\` for `SCES-01489`):
+(`dist\` for `SLUS-01538`, `dist_eur\` for `SCES-01489`, `dist_usa_orig\` for `SCUS-94288`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
@@ -16,6 +16,9 @@ powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
 
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
   -Disc C:\path\to\ABugsLifeEur.cue -Bios C:\path\to\scph5502.bin
+
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
+  -Disc C:\path\to\ABugsLifeOrig.cue -Bios C:\path\to\scph5501.bin
 ```
 
 `psxrecomp` builds a separate executable per disc revision (each has its own static
@@ -48,6 +51,7 @@ generated C, cache and saves in ignored directories (`disc/`, `build/`, `.cache/
 |---|---|---|---|---|
 | repository root | `SLUS-01538` | USA Rerelease | `SCPH5501` (`bios/scph5501.bin`) | Existing default, unchanged |
 | `revisions/sces-01489/` | `SCES-01489` | Europe (PAL) | `SCPH5552` (`bios/scph5502.bin`) | See `revisions/sces-01489/NOTES.md` |
+| `revisions/scus-94288/` | `SCUS-94288` | USA Original | `SCPH5501` (`bios/scph5501.bin`) | See `revisions/scus-94288/NOTES.md` |
 
 ## Shared engine link
 
@@ -109,13 +113,35 @@ powershell -ExecutionPolicy Bypass -File tools\stage_dist.ps1 `
   -DiscCue C:\path\to\ABugsLife.cue -Bios bios\scph5501.bin
 ```
 
-## Adding the next revision (original USA)
+## Build and stage SCUS-94288 (USA Original, manual)
 
-1. Copy `revisions/sces-01489/` to `revisions/<new-serial>/` and update `game.toml`,
-   `title.toml`, the mod manifest, `runtime-README.txt` and `NOTES.md`.
+Use the same steps as EUR with the USA Original paths, the retail USA `scph5501.bin`
+(SCPH-5501, SHA-256 `11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef`),
+and no `PSX_SHELLWIN_INTERP` flag:
+
+```powershell
+python psxrecomp\tools\prepare_disc.py --config revisions\scus-94288\game.toml `
+  --project-root revisions\scus-94288 C:\path\to\ABugsLifeOrig.cue
+
+python psxrecomp\tools\title.py build --project-root revisions\scus-94288 --manifest title.toml `
+  --mode release --disc revisions\scus-94288\disc\ABugsLifeOrig.cue --jobs 8 `
+  --cmake-arg=-DPSXRECOMP_BIOS_SCPH5501_IMAGE=C:/path/to/bios/scph5501.bin
+
+powershell -ExecutionPolicy Bypass -File tools\stage_dist.ps1 `
+  -DiscCue revisions\scus-94288\disc\ABugsLifeOrig.cue `
+  -Bios bios\scph5501.bin -BiosFileName scph5501.bin -BiosStem "SCPH-5501" `
+  -BuildDir revisions\scus-94288\build\release -OutDir dist_usa_orig `
+  -ReadmeSource revisions\scus-94288\runtime-README.txt
+```
+
+## Adding a future revision
+
+1. Copy an existing revision directory under `revisions/<new-serial>/` and update
+   `game.toml`, `title.toml`, the mod manifest, `runtime-README.txt` and `NOTES.md`.
 2. Create the local `psxrecomp` junction/symlink and run `prepare_disc.py` on the new dump.
 3. Generate the new `seeds/ghidra_funcs.txt` and `aot/overlays.json` from that dump.
-4. Compare every disc EXE and overlay by SHA-256 against existing revisions. Reuse a
-   lifted C file or AOT variant only when the binary is byte-for-byte identical; lift
-   and compile every differing image from the new disc.
-5. Build and stage into a separate ignored output folder.
+4. Compare every disc EXE and overlay by SHA-256 against existing revisions. A lifted C
+   file or AOT variant may be reused only when the binary is byte-for-byte identical;
+   lift and compile every differing image from the new disc.
+5. Build and stage into a separate ignored output folder and add the revision to
+   `tools/build.ps1`.

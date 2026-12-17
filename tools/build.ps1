@@ -11,10 +11,12 @@
   Supported revisions:
     SLUS-01538  USA Rerelease  (SCPH-5501 BIOS) -> stages dist\
     SCES-01489  Europe PAL     (SCPH-5552 BIOS) -> stages dist_eur\
+    SCUS-94288  USA Original   (SCPH-5501 BIOS) -> stages dist_usa_orig\
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsLife.cue -Bios C:\path\to\scph5501.bin
   powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsLifeEur.cue -Bios C:\path\to\scph5502.bin
+  powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsLifeOrig.cue -Bios C:\path\to\scph5501.bin
 #>
 [CmdletBinding()]
 param(
@@ -193,8 +195,22 @@ function Get-DiscRevision {
                 DefaultOutDir = 'dist_eur'
             }
         }
+        'SCUS_942.88' {
+            return @{
+                Serial = 'SCUS-94288'
+                Name = 'USA Original'
+                BootExe = $bootExe
+                DiscPath = $discFull
+                RevisionDir = 'revisions\scus-94288'
+                BiosStem = 'SCPH-5501'
+                BiosFile = 'scph5501.bin'
+                BiosSha256 = '11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef'
+                CmakeBiosVar = 'PSXRECOMP_BIOS_SCPH5501_IMAGE'
+                DefaultOutDir = 'dist_usa_orig'
+            }
+        }
         default {
-            throw "Unsupported disc revision: boot EXE '$bootExe'. Supported: SLUS_015.38 (USA Rerelease) and SCES_014.89 (Europe PAL)."
+            throw "Unsupported disc revision: boot EXE '$bootExe'. Supported: SLUS_015.38 (USA Rerelease), SCES_014.89 (Europe PAL) and SCUS_942.88 (USA Original)."
         }
     }
 }
