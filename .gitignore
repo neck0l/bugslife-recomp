@@ -50,6 +50,7 @@ generated/
 dist/
 dist_eur/
 dist_usa_orig/
+dist_builder/
 dist_test/
 runs/
 logs/

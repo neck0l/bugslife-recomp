@@ -1,4 +1,4 @@
-# A Bug's Life - PS1 static recompilation (v0.3.0-alpha)
+# A Bug's Life - PS1 static recompilation (v0.4.0-alpha)
 
 Native Windows static recompilation of *A Bug's Life* for the original PlayStation, supporting three disc revisions:
 
@@ -41,15 +41,14 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 ## What You Need
 
-- Your own legal **A Bug's Life** disc dump as `.cue` + `.bin` for one of the supported revisions:
+- Your own legal **A Bug's Life** disc dump as `.cue` + `.bin` or `.chd` for one of the supported revisions:
   - **USA Rerelease (`SLUS-01538`)**
   - **Europe PAL (`SCES-01489`)**
   - **USA Original (`SCUS-94288`)**
-  - Extract a `.chd` with `chdman extractcd -i <disc.chd> -o game.cue -ob game.bin`.
 - Your own matching retail BIOS image (512 KiB):
   - **SCPH-5501 (USA v3.0)** for USA Rerelease or USA Original, or
   - **PAL SCPH-5502/5552 (Europe v3.0)** for Europe PAL.
-- **Windows x64 build tools:** Git (with submodule support; not needed if using the source zip), Python 3.11+, and psxrecomp's bundled Clang/CMake/Ninja archive `cmake-clang-v1-windows-x64.zip` from the `RetroPortingToolKit/RetroPorting-Toolchains` GitHub releases page.
+- **Windows x64:** Python 3.11+ (required for the build pipeline) and .NET Framework 4.x (included with Windows; used to build `BugsLifeBuilder.exe`). Git is optional when using the source zip. The portable Clang/CMake/Ninja toolchain (`cmake-clang-v1-windows-x64.zip` from the `RetroPortingToolKit/RetroPorting-Toolchains` GitHub releases page) is installed automatically by `BugsLifeBuilder.exe` if missing, or can be extracted under `toolchain\cmake-clang-v1`.
 
 <details>
 <summary>Expected Disc & BIOS Checksums</summary>
@@ -72,48 +71,51 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 ## Quick Start (Build & Run)
 
-### Download first - no Git required
+### Step 1 - Download the source first (no Git required)
 
-Download `bugslife-recomp-v0.3.0-alpha-src.zip` from the [v0.3.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.3.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git. You still need your own supported disc dump, matching retail BIOS, Python 3.11+ and the build toolchain below, then run the unified build script in step 4 of the build-from-source steps below.
+Download `bugslife-recomp-v0.4.0-alpha-src.zip` from the [v0.4.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.4.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git.
 
-### Or build from a Git clone
-
-Run from PowerShell at the repository root. The same wrapper command handles all three revisions and stages the matching runnable folder automatically.
+Or clone with submodules:
 
 ```powershell
-# 1. Clone with the two upstream submodules
 git clone --recurse-submodules https://github.com/neck0l/bugslife-recomp.git bugslife_recomp
 cd bugslife_recomp
-
-# 2. Point at the extracted toolchain (folder containing bin\cmake.exe)
-$env:PSXRECOMP_TOOLCHAIN_DIR = "C:\path\to\cmake-clang-v1"
-$env:Path = "$env:PSXRECOMP_TOOLCHAIN_DIR\bin;$env:Path"
-
-# 3. Put your matching BIOS copy in the ignored bios\ folder
-New-Item -ItemType Directory -Force bios | Out-Null
-Copy-Item C:\path\to\scph5501.bin bios\scph5501.bin   # USA Rerelease and USA Original
-# or, for Europe PAL: Copy-Item C:\path\to\scph5502.bin bios\scph5502.bin
-
-# 4. Build and stage: the wrapper auto-detects the disc revision from SYSTEM.CNF
-# USA Rerelease (SLUS-01538) -> writes dist\
-powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
-  -Disc C:\path\to\ABugsLife.cue `
-  -Bios C:\path\to\scph5501.bin
-
-# Europe PAL (SCES-01489) -> writes dist_eur\
-powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
-  -Disc C:\path\to\ABugsLifeEur.cue `
-  -Bios C:\path\to\scph5502.bin
-
-# USA Original (SCUS-94288) -> writes dist_usa_orig\
-powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
-  -Disc C:\path\to\ABugsLifeOrig.cue `
-  -Bios C:\path\to\scph5501.bin
 ```
 
-`tools\build.ps1` reads `SYSTEM.CNF` from your disc, detects whether it is `SLUS-01538`, `SCES-01489` or `SCUS-94288`, verifies that the supplied BIOS matches that revision, prepares the disc, builds the release `BugsLifeRecomp.exe` with the revision's generated C, 21-overlay static shard and BIOS backend, and stages a runnable folder. It writes `dist\` for USA Rerelease, `dist_eur\` for Europe PAL and `dist_usa_orig\` for USA Original (optional: `-OutDir`, `-Jobs`, `-ToolchainDir`, `-DryRun`).
+### Step 2 - Use BugsLifeBuilder.exe (recommended)
 
-`psxrecomp` links one disc revision's generated MIPS and overlay payload per executable, so there is no single combined multi-region binary; the wrapper builds and stages the right executable for the disc you pass.
+`BugsLifeBuilder.exe` is a small open-source GUI wrapper that builds and launches the game locally from your own files. It contains no game code, disc assets or BIOS data.
+
+Build it once from the repository root (uses the .NET Framework 4.x compiler included with Windows):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build_builder.ps1
+```
+
+Then double-click `dist_builder\BugsLifeBuilder.exe` and:
+
+1. Select your disc (`.cue` or `.chd`) - the builder detects **USA Rerelease (`SLUS-01538`)**, **Europe PAL (`SCES-01489`)** or **USA Original (`SCUS-94288`)** automatically.
+2. Select your matching retail BIOS (`.bin`).
+3. Click **Build & Launch**.
+
+The builder checks the BIOS hash, offers to download the official portable toolchain if it is missing, prepares CHD support and the disc, streams the live build log and progress, builds `BugsLifeRecomp.exe`, stages it (`dist\`, `dist_eur\` or `dist_usa_orig\`) and launches the game when the build succeeds. You need Python 3.11+ on PATH. See `tools/builder/README.md` for details.
+
+### Step 3 - Or build from the command line (optional)
+
+For manual builds, put your matching BIOS copy in the ignored `bios\` folder, point at the toolchain (`toolchain\cmake-clang-v1` or `PSXRECOMP_TOOLCHAIN_DIR`), then run the one-shot wrapper with your disc (`.cue` or `.chd`) and BIOS:
+
+```powershell
+# USA Rerelease (SLUS-01538) -> writes dist\
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsLife.cue -Bios C:\path\to\scph5501.bin
+
+# Europe PAL (SCES-01489) -> writes dist_eur\
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsLifeEur.cue -Bios C:\path\to\scph5502.bin
+
+# USA Original (SCUS-94288) -> writes dist_usa_orig\
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsLifeOrig.cue -Bios C:\path\to\scph5501.bin
+```
+
+`tools\build.ps1` accepts `.cue` or `.chd` input, reads `SYSTEM.CNF`, detects `SLUS-01538`, `SCES-01489` or `SCUS-94288`, verifies the BIOS hash, prepares the disc, builds the optimized release `BugsLifeRecomp.exe` with that revision's generated C, 21-overlay static shard and BIOS backend, and stages a runnable folder. Optional parameters: `-OutDir`, `-Jobs`, `-ToolchainDir`, `-DryRun`. `psxrecomp` links one revision's generated MIPS and overlay payload per executable, so the wrapper builds and stages the right executable for the disc you pass.
 
 Run `dist\BugsLifeRecomp.exe` (USA Rerelease), `dist_eur\BugsLifeRecomp.exe` (Europe PAL) or `dist_usa_orig\BugsLifeRecomp.exe` (USA Original) to boot straight into the game, or add `--launcher` to open the settings/launcher UI. Advanced manual per-revision commands are in `revisions/README.md`.
 
@@ -173,6 +175,7 @@ The default maps live in `config/keybinds.ini` and `config/input.ini` and are co
 - **Renderer:** OpenGL, 2x internal resolution, 1x supersample (staged `settings.toml`); 960x720 presented frames. Running capture mode uses a hidden presenter window.
 - **Media:** Sony STR/MDEC movies with XA audio, `BUGXASTR/AUDIO*.XA` streams, VAB banks (`.VH`/`.VB`), actor `.ALL`/`.ANM` data, `GFX/*.RAW`, `LEVELxx/LEVEL*.DAT/.RAW`, `PAD/PATH*.BIN` and `FMV/FMV.BIN`. USA Rerelease disc: 39 STR movies (352,423,936 bytes) and 5 XA streams (207,783,936 bytes).
 - **Build/tooling:** clang 22.1.8, CMake 3.31.12, Ninja 1.13.2; `psxrecomp` pinned at `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f`, `recomp-ui` at `6b3e908b713008bcc28b50940aa6af585eab6fdf`.
+- **GUI builder:** `BugsLifeBuilder.exe` is a small .NET Framework WinForms wrapper built by `tools\build_builder.ps1`. It contains no game code, lifted C, overlays, disc or BIOS data; it detects the revision, checks the BIOS, prepares the toolchain/CHD reader and runs `tools\build.ps1` locally with live progress and auto-launch.
 
 ### OpenBIOS `free()` stall
 
@@ -188,16 +191,19 @@ revisions/scus-94288/         USA Original revision project (game.toml, title.to
 config/                       default input.ini (gamepad) and keybinds.ini (keyboard)
 docs/                         technical notes, verification report, media/preview.png
 seeds/ghidra_funcs.txt        USA Rerelease main-EXE JAL target seeds (addresses only)
-tools/build.ps1               unified auto-detecting build wrapper (-Disc, -Bios)
+tools/build.ps1               unified auto-detecting build wrapper (-Disc, -Bios), .cue and .chd
+tools/build_builder.ps1       builds the standalone GUI builder (dist_builder/BugsLifeBuilder.exe)
+tools/builder/                BugsLifeBuilder.cs WinForms UI wrapper + README (no game/BIOS data)
+tools/revision_tool.py        revision detection + toolchain/CHD helper for CLI and GUI
 tools/make_aot_profile.py     regenerates the USA aot/overlays.json from an extracted disc tree
 tools/stage_dist.ps1          stages build/release + DLLs + config into dist/, dist_eur/ or dist_usa_orig/
 tools/runtime-README.txt      notes copied beside the staged USA Rerelease executable
 game.toml, title.toml         USA Rerelease psxrecomp title configuration
-CMakeLists.txt, VERSION       build entry and version (0.3.0-alpha)
+CMakeLists.txt, VERSION       build entry and version (0.4.0-alpha)
 psxrecomp/, recomp-ui/        upstream submodules (pinned)
 ```
 
-Further reading: `docs/FEASIBILITY-AND-BLUEPRINT.md`, `docs/IMPLEMENTATION-REPORT.md`, `revisions/sces-01489/NOTES.md` and `revisions/scus-94288/NOTES.md`.
+Further reading: `docs/FEASIBILITY-AND-BLUEPRINT.md`, `docs/IMPLEMENTATION-REPORT.md`, `revisions/sces-01489/NOTES.md`, `revisions/scus-94288/NOTES.md` and `tools/builder/README.md`.
 
 </details>
 
