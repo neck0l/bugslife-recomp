@@ -48,6 +48,7 @@ generated/
 *.PNG
 !docs/media/*.png
 dist/
+dist_eur/
 dist_test/
 runs/
 logs/
@@ -59,6 +60,8 @@ diagnostics-location.txt
 
 # Local working copies, toolchains, scratch data
 .cache/
+# Per-revision local link to the shared psxrecomp engine (see revisions/README.md)
+revisions/*/psxrecomp
 bugs-recomp/
 toolchain/
 research/

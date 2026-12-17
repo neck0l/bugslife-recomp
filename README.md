@@ -1,6 +1,11 @@
-# A Bug's Life - PS1 static recompilation (v0.1.0-alpha)
+# A Bug's Life - PS1 static recompilation (v0.2.0-alpha)
 
-Native Windows static recompilation of *A Bug's Life* for the original PlayStation (`SLUS-01538`, USA Rerelease), built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). The game's MIPS R3000A code is translated to C, compiled natively, and run against psxrecomp's PS1 hardware layer (OpenGL renderer, SPU, CD-ROM/XA, MDEC, GTE, pads and memory cards).
+Native Windows static recompilation of *A Bug's Life* for the original PlayStation, supporting two disc revisions:
+
+- **USA Rerelease (`SLUS-01538`)**
+- **Europe PAL (`SCES-01489`)**
+
+Built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). The game's MIPS R3000A code is translated to C, compiled natively, and run against psxrecomp's PS1 hardware layer (OpenGL renderer, SPU, CD-ROM/XA, MDEC, GTE, pads and memory cards).
 
 No game files, BIOS images, generated code or compiled binaries are included in this repository or its releases.
 
@@ -10,46 +15,67 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 **Works now (verified in this alpha):**
 
-- Cold boot through the recompiled SCPH-5501 BIOS to the title screen ("a bug's life - Press START button").
+- Cold boot through the recompiled retail BIOS (SCPH-5501 for USA Rerelease, SCPH-5552 for Europe PAL) to the title screen ("a bug's life - Press START button").
 - Intro FMVs (`DLOGO.STR`, `TT.STR`, `INTRO.STR`) with MDEC video and XA audio, plus the attract-mode demo loop when idle at the title.
 - Title -> "Flik's Journey" level select -> Training Level loading and gameplay, with D-pad movement, running animation and camera follow.
-- Level 1 gameplay and Memory Card save/load, verified by a full manual play-test of the release build. Training Level, Level 1, FMVs, audio, keyboard/gamepad controls and Memory Card save/load all work, and the game plays cleanly.
+- **USA Rerelease (`SLUS-01538`) and Europe PAL (`SCES-01489`) are both verified playable through Level 1 and Memory Card save/load.** Training Level, Level 1, FMVs, audio, keyboard/gamepad controls and Memory Card save/load all work, and the game plays cleanly.
 - Non-silent stereo audio output (SPU/XA).
-- 21 code overlays statically compiled into 4,317 audited variants; ~99.98% native instruction execution on the verified route.
+- 21 code overlays statically compiled into audited variants (4,317 for USA Rerelease, 4,319 for Europe PAL); ~99.98% native instruction execution on the verified route.
 
 **Not yet tested / known limits:**
 
 - Levels beyond Level 1 (the remaining later levels), the ending and two-player mode are still untested.
-- An OpenBIOS-only build stalls after the Disney Interactive FMV (see Technical Notes); the SCPH-5501 BIOS is required for the hang-free path.
+- **Cross-region Memory Card saves are not compatible:** a save created on one revision (e.g., USA `SLUS-01538`) appears as a block on another revision (e.g., EUR `SCES-01489`), but cannot be loaded.
+- An OpenBIOS-only build stalls after the Disney Interactive FMV (see Technical Notes); a matching retail BIOS (SCPH-5501 for USA Rerelease, SCPH-5502/5552 for Europe PAL) is required for the hang-free path.
 - Static overlay coverage is not proven exhaustive; uncovered code falls back to the interpreter at lower speed.
-- Pinned to the USA Rerelease disc revision listed below; other revisions are rejected.
+- Supported disc revisions are USA Rerelease (`SLUS-01538`) and Europe PAL (`SCES-01489`); other revisions (including the original USA release) are not supported yet.
+
+## Revisions
+
+| Revision | Serial | Boot EXE | Required retail BIOS | Default staged folder |
+|---|---|---|---|---|
+| USA Rerelease | `SLUS-01538` | `SLUS_015.38` | SCPH-5501 (`scph5501.bin`) | `dist\` |
+| Europe PAL | `SCES-01489` | `SCES_014.89` | SCPH-5502/5552 (`scph5502.bin`) | `dist_eur\` |
 
 ## What You Need
 
-- Your own legal **A Bug's Life (USA Rerelease, `SLUS-01538`)** disc dump as `.cue` + `.bin` (extract a `.chd` with `chdman extractcd -i <disc.chd> -o ABugsLife.cue -ob ABugsLife.bin`).
-- Your own **SCPH-5501 (USA v3.0)** retail BIOS image (`scph5501.bin`, 512 KiB).
-- **Windows x64 build tools:** Git (with submodule support), Python 3.11+, and psxrecomp's bundled Clang/CMake/Ninja archive `cmake-clang-v1-windows-x64.zip` from the `RetroPortingToolKit/RetroPorting-Toolchains` GitHub releases page.
+- Your own legal **A Bug's Life** disc dump as `.cue` + `.bin` for one of the supported revisions:
+  - **USA Rerelease (`SLUS-01538`)**, or
+  - **Europe PAL (`SCES-01489`)**
+  - Extract a `.chd` with `chdman extractcd -i <disc.chd> -o game.cue -ob game.bin`.
+- Your own matching retail BIOS image (512 KiB):
+  - **SCPH-5501 (USA v3.0)** for USA Rerelease, or
+  - **PAL SCPH-5502/5552 (Europe v3.0)** for Europe PAL.
+- **Windows x64 build tools:** Git (with submodule support; not needed if using the source zip), Python 3.11+, and psxrecomp's bundled Clang/CMake/Ninja archive `cmake-clang-v1-windows-x64.zip` from the `RetroPortingToolKit/RetroPorting-Toolchains` GitHub releases page.
 
 <details>
 <summary>Expected Disc & BIOS Checksums</summary>
 
-| Check | Expected value |
-|---|---|
-| Serial / volume ID | `SLUS-01538` / `ABUGSLIFE` |
-| Track 01 size | 720,789,216 bytes (306,458 x 2352, single Mode 2 track) |
-| Track 01 MD5 | `b0cf20c523a858dd2d8d5bb2a1404731` |
-| Track 01 SHA-1 | `0f07547e995851f84b1708bee7c85ce182565cc4` |
-| Track 01 CRC32 | `ed6e4cb9` |
-| TOC fingerprint | `51c3531c15de5e5f10354fe7034024ad5b936bca9363fb9e80ecb1e398344d52` |
-| Boot EXE `SLUS_015.38` SHA-256 | `1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20` |
-| SCPH-5501 BIOS SHA-256 | `11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef` |
-| SCPH-5501 BIOS CRC32 | `8D8CB7E4` |
+| Check | USA Rerelease (`SLUS-01538`) | Europe PAL (`SCES-01489`) |
+|---|---|---|
+| Serial / volume ID | `SLUS-01538` / `ABUGSLIFE` | `SCES-01489` / `A_BUGS_LIFE` |
+| Region / video | NTSC-U, 59.94 Hz | PAL, 49.75 Hz |
+| Track 01 size | 720,789,216 bytes (306,458 x 2352, single Mode 2 track) | 738,299,856 bytes (313,903 x 2352, single Mode 2 track) |
+| Track 01 MD5 | `b0cf20c523a858dd2d8d5bb2a1404731` | `c66c7352d05da882d68b1d1b2ec9f085` |
+| Track 01 SHA-1 | `0f07547e995851f84b1708bee7c85ce182565cc4` | `c3c320d234aa256efdba55c23479858163a5ee51` |
+| Track 01 CRC32 | `ed6e4cb9` | `51f4c8b8` |
+| Track 01 SHA-256 | `bac14e37fed52cff90a1a92bfa788d4bb66e89c5c8f49b73da2c44888f606e2d` | `d2b5f0490d6fdb8b6559d5efd165ba7bef3aaf2323a65dcb66cdca541a61fc78` |
+| TOC fingerprint | `51c3531c15de5e5f10354fe7034024ad5b936bca9363fb9e80ecb1e398344d52` | `d6621b8b672a38d29fb5ac3f372576921be4275976113eade029d50a162c13db` |
+| Boot EXE SHA-256 | `SLUS_015.38`: `1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20` | `SCES_014.89`: `b8c941c954b7842e8e43f9ddecb2dcf5a297423a788cba49a034cb090de43e08` |
+| Retail BIOS SHA-256 | SCPH-5501: `11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef` | SCPH-5502/5552: `1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09` |
+| Retail BIOS CRC32 | SCPH-5501: `8D8CB7E4` | SCPH-5502/5552: `D786F0B9` |
 
 </details>
 
 ## Quick Start (Build & Run)
 
-Run from PowerShell. The five steps clone the repo with its submodules, point at the toolchain, add your BIOS copy, build the release executable, and stage a double-clickable folder.
+### Download first - no Git required
+
+Download `bugslife-recomp-v0.2.0-alpha-src.zip` from the [v0.2.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.2.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git. You still need your own supported disc dump, matching retail BIOS, Python 3.11+ and the build toolchain below, then run the unified build script in step 4 of the build-from-source steps below.
+
+### Or build from a Git clone
+
+Run from PowerShell at the repository root. The same wrapper command handles both revisions and stages the matching runnable folder automatically.
 
 ```powershell
 # 1. Clone with the two upstream submodules
@@ -60,23 +86,28 @@ cd bugslife_recomp
 $env:PSXRECOMP_TOOLCHAIN_DIR = "C:\path\to\cmake-clang-v1"
 $env:Path = "$env:PSXRECOMP_TOOLCHAIN_DIR\bin;$env:Path"
 
-# 3. Put your BIOS copy in the ignored bios\ folder (or pass its path in steps 4-5)
+# 3. Put your matching BIOS copy in the ignored bios\ folder
 New-Item -ItemType Directory -Force bios | Out-Null
-Copy-Item C:\path\to\scph5501.bin bios\scph5501.bin
+Copy-Item C:\path\to\scph5501.bin bios\scph5501.bin   # USA Rerelease
+# or, for Europe PAL: Copy-Item C:\path\to\scph5502.bin bios\scph5502.bin
 
-# 4. Generate C, compile overlays and build the release executable
-python psxrecomp\tools\title.py build --project-root . --mode release `
-  --disc C:\path\to\ABugsLife.cue --jobs 8 `
-  --cmake-arg=-DPSXRECOMP_BIOS_SCPH5501_IMAGE=C:/path/to/scph5501.bin
+# 4. Build and stage: the wrapper auto-detects the disc revision from SYSTEM.CNF
+# USA Rerelease (SLUS-01538) -> writes dist\
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
+  -Disc C:\path\to\ABugsLife.cue `
+  -Bios C:\path\to\scph5501.bin
 
-# 5. Stage the runnable folder (defaults to dist\)
-powershell -ExecutionPolicy Bypass -File tools\stage_dist.ps1 `
-  -DiscCue C:\path\to\ABugsLife.cue -Bios C:\path\to\scph5501.bin
+# Europe PAL (SCES-01489) -> writes dist_eur\
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 `
+  -Disc C:\path\to\ABugsLifeEur.cue `
+  -Bios C:\path\to\scph5502.bin
 ```
 
-The build writes `build\release\BugsLifeRecomp.exe`; the staging step copies it to `dist\` together with the required MinGW DLLs, BIOS copies, `game.toml`, `settings.toml`, `bios.cfg`, `disc.cfg` and key maps. Run `dist\BugsLifeRecomp.exe` to boot straight into the game, or `dist\BugsLifeRecomp.exe --launcher` to open the settings/launcher UI.
+`tools\build.ps1` reads `SYSTEM.CNF` from your disc, detects whether it is `SLUS-01538` or `SCES-01489`, verifies that the supplied BIOS matches that revision, prepares the disc, builds the release `BugsLifeRecomp.exe` with the revision's generated C, 21-overlay static shard and BIOS backend, and stages a runnable folder. It writes `dist\` for USA Rerelease and `dist_eur\` for Europe PAL (optional: `-OutDir`, `-Jobs`, `-ToolchainDir`, `-DryRun`).
 
-No Git? Download `bugslife-recomp-v0.1.0-alpha-src.zip` from the [v0.1.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.1.0-alpha) and unzip it instead of cloning.
+`psxrecomp` links one disc revision's generated MIPS and overlay payload per executable, so there is no single combined multi-region binary; the wrapper builds and stages the right executable for the disc you pass.
+
+Run `dist\BugsLifeRecomp.exe` (USA Rerelease) or `dist_eur\BugsLifeRecomp.exe` (Europe PAL) to boot straight into the game, or add `--launcher` to open the settings/launcher UI. Advanced manual per-revision commands are in `revisions/README.md`.
 
 ## Controls
 
@@ -89,56 +120,72 @@ No Git? Download `bugslife-recomp-v0.1.0-alpha-src.zip` from the [v0.1.0-alpha r
 | Start / Select | `Return` / `Right Shift` | Start / Back |
 | L1 / R1, L2 / R2 | `Q` / `W`, `E` / `R` | LB / RB, LT / RT |
 
-The default maps live in `config/keybinds.ini` and `config/input.ini` and are copied into `dist\` when staging.
+The default maps live in `config/keybinds.ini` and `config/input.ini` and are copied into the staged folder by `tools\stage_dist.ps1`.
 
 ## Technical Notes
 
 <details>
 <summary>Technical Details (MIPS, Overlays, OpenBIOS Stall, Repo Layout)</summary>
 
-### Target and main executable
+### Supported revisions and main executables
 
-- **Target:** *A Bug's Life*, `SLUS-01538` (USA Rerelease), volume ID `ABUGSLIFE`.
-- **Main executable:** `SLUS_015.38`, PS-X EXE, 471,040 bytes, load address `0x80010000`, entry `0x8005F690`, text size `0x72800` (`0x80010000..0x80082800`), stack `0x801FFFF0`. Startup clears BSS `0x80082200..0x800B39A0` and calls `main` at `0x8004FA40`.
-- **Recompiled main EXE:** 2,170 functions, 136 C shards, 1,423-entry dispatch table.
-- **Instruction profile:** 111,365 decoded instructions (95% of text words); 3,424 `jal` (1,618 unique targets), 139 `jalr`, 867 `jr` (45 `jr $t2`, 39 `jr $v0` for switch dispatch), 728 unaligned loads/stores, 1,522 `mult`/`multu`, 188 `div`/`divu`; 253 GTE arithmetic commands plus 507 `mfc2`, 508 `mtc2`, 79 `cfc2`, 240 `ctc2`.
-- **SDK markers:** PSY-Q libraries (`libgs` `sys.c` rev 1.129, 1996-12-25; CD/SPU/MDEC helpers), PsyMake 1.11 / SN Systems and Rob Northen PROPACK references in leftover build logs (`LEVEL00/ERRORS.ERR`).
+| | USA Rerelease (`SLUS-01538`) | Europe PAL (`SCES-01489`) |
+|---|---|---|
+| Volume ID | `ABUGSLIFE` | `A_BUGS_LIFE` |
+| Video standard | NTSC-U, 59.94 Hz | PAL, 49.75 Hz |
+| Main executable | `SLUS_015.38`, 471,040 bytes | `SCES_014.89`, 471,040 bytes |
+| Load / entry / text / stack | `0x80010000` / `0x8005F690` / `0x72800` / `0x801FFFF0` | `0x80010000` / `0x8005F730` / `0x72800` / `0x801FFFF0` |
+| Startup | clears BSS `0x80082200..0x800B39A0`, `main` at `0x8004FA40` | clears BSS `0x800822A0..0x800B3A40`, `$gp = 0x80081E38`, `main` at `0x8004FABC` |
+| Recompiled main C | 2,170 functions, 136 shards, 1,423 dispatch entries | 2,175 functions, 136 shards, 1,428 dispatch entries |
+| Level overlay base | `0x800B39A0` | `0x800B3A40` |
+| Slot-2 base (`MEMORY.BIN` / `FMV.BIN`) | `0x800B5788` | `0x800B5828` |
+| Static AOT result | 4,317 variants in 22 C files (18.34 MB) | 4,319 variants in 22 C files (19.25 MB) |
+| BIOS backends | OpenBIOS + SCPH-5501 | OpenBIOS + SCPH-5552 (`PSX_SHELLWIN_INTERP=ON`) |
+
+- **USA Rerelease SDK markers:** PSY-Q libraries (`libgs` `sys.c` rev 1.129, 1996-12-25; CD/SPU/MDEC helpers), PsyMake 1.11 / SN Systems and Rob Northen PROPACK references in leftover build logs (`LEVEL00/ERRORS.ERR`).
+- **Europe PAL differences:** every EUR main executable and overlay binary differs from `SLUS-01538` by SHA-256; only `LEVEL00/LEVEL.BIN` (4-byte module-id stub, no code) is identical. All EUR lifted C and AOT variants were generated from the `SCES-01489` disc; none were reused from the USA build.
 
 ### Code overlays and static sharding
 
-- **19 level overlays** (`LEVEL01..10/LEVEL.BIN`, `LEVEL1.BIN`; module ids 5..23) load to **`0x800B39A0`** from `0x8003D620`, which dispatches through the 20-entry jump table at `0x8001AFF8` to fixed entries at file offsets `+0x04`, `+0x18`, `+0x28` or `+0x3C`. `LEVEL00/LEVEL.BIN` is a 4-byte stub. Prologue-verified exports called directly by the main EXE (`0x800B3ADC..0x800B42AC`) are added per overlay.
-- **Slot 2 (`0x800B5788`):** `BITS/MEMORY.BIN` (36,448 bytes, entry `0x800B5BA8`, also called at `0x800B96E4` and `0x800BD518`) and `FMV/FMV.BIN` (509,800 bytes, entries `0x800B6250`, `0x800B9A14`, `0x800B9A28`), which overwrites the MEMORY.BIN slot during FMV playback.
-- **AOT profile:** `aot/overlays.json` declares **21 fixed-address images** (21 recipes, `strict_bounds`) with loader `checks.words` on the main EXE instructions, the jump table and every overlay entry. Generic extraction page-rounds the slot-2 base to `0x800B5000`, so MEMORY.BIN and FMV.BIN are excluded from generic discovery and pinned to the loader-established `0x800B5788`.
-- **Result:** **4,317 audited static variants in 22 C files** (18.34 MB), linked into the exe via `[build] static_overlays = true`. Runtime dispatch picks a variant by byte guard; uncovered code uses the dirty-RAM interpreter.
+- **USA Rerelease:** 19 level overlays (`LEVEL01..10/LEVEL.BIN`, `LEVEL1.BIN`; module ids 5..23) load to `0x800B39A0` from `0x8003D620`, which dispatches through the 20-entry jump table at `0x8001AFF8` to fixed entries at file offsets `+0x04`, `+0x18`, `+0x28` or `+0x3C`. `LEVEL00/LEVEL.BIN` is a 4-byte stub. Prologue-verified exports called directly by the main EXE (`0x800B3ADC..0x800B42AC`) are added per overlay.
+- **USA Rerelease slot 2 (`0x800B5788`):** `BITS/MEMORY.BIN` (36,448 bytes, entry `0x800B5BA8`, also called at `0x800B96E4` and `0x800BD518`) and `FMV/FMV.BIN` (509,800 bytes, entries `0x800B6250`, `0x800B9A14`, `0x800B9A28`), which overwrites the MEMORY.BIN slot during FMV playback.
+- **USA Rerelease AOT profile:** `aot/overlays.json` declares 21 fixed-address images (21 recipes, `strict_bounds`) with loader `checks.words` on the main EXE instructions, the jump table and every overlay entry. Generic extraction page-rounds the slot-2 base to `0x800B5000`, so MEMORY.BIN and FMV.BIN are excluded from generic discovery and pinned to the loader-established `0x800B5788`.
+- **Europe PAL:** 19 level overlays (module ids 5..23) load to `0x800B3A40` from loader `0x8003D6A8`; file-load helper `0x800463AC`; jump table `0x8001AFF8`; handlers `0x8003D6EC..0x8003D81C`; `sltiu v0,s0,0x14` at `0x8003D6C8`. Slot 2 at `0x800B5828`: `BITS/MEMORY.BIN` (36,512 bytes, entries `0x800B5C48`, `0x800B9794`, `0x800BD5F8`) and `FMV/FMV.BIN` (509,816 bytes, entries `0x800B62F8`, `0x800B9AC4`, `0x800B9AD8`).
+- **Europe PAL AOT profile:** `revisions/sces-01489/aot/overlays.json` declares the same 21-image structure with EUR loader/table/entry word checks and pins the EUR disc SHA-1. Full facts and hashes are in `revisions/sces-01489/NOTES.md`.
+- **Static result:** overlays are linked into each release executable via `[build] static_overlays = true`. Runtime dispatch picks a variant by byte guard; uncovered code uses the dirty-RAM interpreter.
 
 ### Runtime, media and measured coverage
 
-- **BIOS backends:** OpenBIOS (MIT, bundled) and SCPH-5501 (retail profile `bios/SCPH5501.toml`, compiled at build time from the user's image).
-- **Native coverage:** release capture of the verified route: 5,173,593,999 native (99.977%) and 1,165,120 interpreted (0.023%) instructions; ~13.7 microseconds mean per VBlank (debug build: 60.2).
-- **Renderer:** OpenGL, 2x internal resolution, 1x supersample (staged `settings.toml`); 960x720 presented frames.
-- **Media:** 39 Sony STR/MDEC movies (352,423,936 bytes) with XA audio, 5 `BUGXASTR/AUDIO*.XA` streams (207,783,936 bytes), 22 VAB banks (`.VH`/`.VB`), actor `.ALL`/`.ANM` data, `GFX/*.RAW`, `LEVELxx/LEVEL*.DAT/.RAW`, `PAD/PATH*.BIN`, `FMV/FMV.BIN`.
+- **BIOS backends:** OpenBIOS (MIT, bundled) plus SCPH-5501 (USA Rerelease) or SCPH-5552 (Europe PAL), compiled at build time from the user's retail image. `title.toml` selects the linked stems.
+- **USA Rerelease coverage:** release capture of the verified route: 5,173,593,999 native (99.977%) and 1,165,120 interpreted (0.023%) instructions; ~13.7 microseconds mean per VBlank (debug build: 60.2).
+- **Europe PAL coverage:** 13,000-frame capture of the verified route: 6,171,814,695 native (99.979%) and 1,311,976 interpreted (0.021%) instructions over 13,001 VBlank rows; game-thread cost mean 18.3 microseconds, max 182.6; 44.1 kHz 16-bit stereo WAV non-silent (peak 23,198, RMS 1,588.9).
+- **Renderer:** OpenGL, 2x internal resolution, 1x supersample (staged `settings.toml`); 960x720 presented frames. Running capture mode uses a hidden presenter window.
+- **Media:** Sony STR/MDEC movies with XA audio, `BUGXASTR/AUDIO*.XA` streams, VAB banks (`.VH`/`.VB`), actor `.ALL`/`.ANM` data, `GFX/*.RAW`, `LEVELxx/LEVEL*.DAT/.RAW`, `PAD/PATH*.BIN` and `FMV/FMV.BIN`. USA disc: 39 STR movies (352,423,936 bytes) and 5 XA streams (207,783,936 bytes).
 - **Build/tooling:** clang 22.1.8, CMake 3.31.12, Ninja 1.13.2; `psxrecomp` pinned at `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f`, `recomp-ui` at `6b3e908b713008bcc28b50940aa6af585eab6fdf`.
 
 ### OpenBIOS `free()` stall
 
-With OpenBIOS the game stalls at frame ~1857, right after `DLOGO.STR` finishes. Debug-server sampling placed the main thread at `0x00002254`/`0x000022D0` in OpenBIOS's low-memory kernel while pad/sound callbacks kept running. Call history put the caller in the FMV overlay at `0x800B74C0` (`jal 0x8005F7CC`, the PSY-Q wrapper for BIOS `A0(0x34)` = `free()`). OpenBIOS's custom allocator (`multi_free` in PCSX-Redux `openbios/kernel/alloc.c`) follows a NULL free-list `next` pointer and loops forever in its heap scan. Retail PS1 `free()` only sets a flag bit in the block header, so linking and selecting the recompiled SCPH-5501 backend removes the stall with no game-code patches.
+With OpenBIOS the game stalls right after the Disney Interactive FMV (`DLOGO.STR` in the USA Rerelease, around frame 1857; the Europe PAL capture freezes at the same point around frame 1750-2000). Debug-server sampling on the USA build placed the main thread at `0x00002254`/`0x000022D0` in OpenBIOS's low-memory kernel while pad/sound callbacks kept running; call history put the caller in the FMV overlay at `0x800B74C0` (`jal 0x8005F7CC`, the PSY-Q wrapper for BIOS `A0(0x34)` = `free()`). The Europe PAL FMV overlay calls the same wrapper at `0x8005F86C` from `0x800B7570`/`0x800B7580`/`0x800B7590`/`0x800B75A0`. OpenBIOS's custom allocator (`multi_free` in PCSX-Redux `openbios/kernel/alloc.c`) follows a NULL free-list `next` pointer and loops forever in its heap scan. Retail PS1 `free()` only sets a flag bit in the block header, so linking and selecting the matching recompiled retail BIOS backend (SCPH-5501 or SCPH-5552) removes the stall with no game-code patches.
 
 ### Repository layout
 
 ```text
-aot/overlays.json          AOT overlay profile (21 images, loader checks, entries)
-config/                    default input.ini (gamepad) and keybinds.ini (keyboard)
-docs/                      technical notes, verification report, media/preview.png
-seeds/ghidra_funcs.txt     main-EXE JAL target seeds (addresses only)
-tools/make_aot_profile.py  regenerates aot/overlays.json from an extracted disc tree
-tools/stage_dist.ps1       stages build/release + DLLs + config into dist/
-tools/runtime-README.txt   notes copied beside the staged executable
-game.toml, title.toml      psxrecomp title configuration
-CMakeLists.txt, VERSION    build entry and version (0.1.0-alpha)
-psxrecomp/, recomp-ui/     upstream submodules (pinned)
+aot/overlays.json             USA Rerelease AOT overlay profile (21 images)
+revisions/README.md           multi-revision layout, manual commands and engine link
+revisions/sces-01489/         Europe PAL revision project (game.toml, title.toml, CMakeLists.txt, aot/, seeds/, mods/, NOTES.md)
+config/                       default input.ini (gamepad) and keybinds.ini (keyboard)
+docs/                         technical notes, verification report, media/preview.png
+seeds/ghidra_funcs.txt        USA Rerelease main-EXE JAL target seeds (addresses only)
+tools/build.ps1               unified auto-detecting build wrapper (-Disc, -Bios)
+tools/make_aot_profile.py     regenerates the USA aot/overlays.json from an extracted disc tree
+tools/stage_dist.ps1          stages build/release + DLLs + config into dist/ or dist_eur/
+tools/runtime-README.txt      notes copied beside the staged USA executable
+game.toml, title.toml         USA Rerelease psxrecomp title configuration
+CMakeLists.txt, VERSION       build entry and version (0.2.0-alpha)
+psxrecomp/, recomp-ui/        upstream submodules (pinned)
 ```
 
-Further reading: `docs/FEASIBILITY-AND-BLUEPRINT.md` and `docs/IMPLEMENTATION-REPORT.md`.
+Further reading: `docs/FEASIBILITY-AND-BLUEPRINT.md`, `docs/IMPLEMENTATION-REPORT.md` and `revisions/sces-01489/NOTES.md`.
 
 </details>
 

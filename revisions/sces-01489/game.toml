@@ -1,0 +1,46 @@
+# A Bug's Life (Europe, PAL) - SCES-01489.
+# Digests are for data Track 01 of the retail European dump.
+[game]
+name = "A Bug's Life"
+id = "SCES-01489"
+players = 2
+exe = "disc/SCES_014.89"
+disc = "disc/ABugsLifeEur.cue"
+load_address = "0x80010000"
+entry_pc = "0x8005F730"
+text_size = "0x00072800"
+stack_base = "0x801FFFF0"
+
+[prepare_disc]
+out_dir = "disc"
+bin_name = "ABugsLifeEur.bin"
+cue_name = "ABugsLifeEur.cue"
+boot_exe = "SCES_014.89"
+known_sizes = [738299856]
+known_md5 = ["c66c7352d05da882d68b1d1b2ec9f085"]
+known_sha1 = ["c3c320d234aa256efdba55c23479858163a5ee51"]
+known_crc32 = ["51f4c8b8"]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+bios_config = "../../psxrecomp/bios/SCPH5552.toml"
+
+[runtime]
+window_title = "A Bug's Life Recompiled (Europe)"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint.
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "d6621b8b672a38d29fb5ac3f372576921be4275976113eade029d50a162c13db"

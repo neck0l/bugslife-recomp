@@ -25,8 +25,11 @@ Keyboard (keybinds.ini):
 Gamepad (input.ini): standard SDL/Xbox layout (left stick/D-pad move,
 A = Cross, B = Circle, X = Square, Y = Triangle, Start, Back).
 
-Status (v0.1.0-alpha)
---------------------
+Status (v0.2.0-alpha)
+---------------------
 Verified: boot to title, intro FMVs, audio, Flik's Journey level select,
-Training Level gameplay with movement input.
-Not yet tested: later levels, memory-card saves, two-player mode.
+Training Level and Level 1 gameplay with movement input, and Memory Card
+save/load.
+Not yet tested: levels beyond Level 1, the ending and two-player mode.
+Cross-region Memory Card saves are not compatible (a USA save cannot be loaded
+by the Europe PAL revision, or vice versa).

@@ -1,0 +1,694 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SCES-01489",
+  "disc_hashes": {
+    "sha1": "c3c320d234aa256efdba55c23479858163a5ee51"
+  },
+  "expected_records": 21,
+  "strict_bounds": true,
+  "bios_resident": false,
+  "static_output": "build/generated/game/overlays_static.c",
+  "checks": [
+    {
+      "method": "words",
+      "file": "SCES_014.89",
+      "base": "0x80010000",
+      "file_offset": 2048,
+      "values": {
+        "0x8003D6B4": "0x3C05800B",
+        "0x8003D6B8": "0x24A53A40",
+        "0x8003D6BC": "0xAFBF0014",
+        "0x8003D6C0": "0x0C0118EB",
+        "0x8003D6C4": "0x00000000",
+        "0x8003D6C8": "0x2E020014",
+        "0x8001AFF8": "0x8003D6EC",
+        "0x8001AFFC": "0x8003D6FC",
+        "0x8001B000": "0x8003D70C",
+        "0x8001B004": "0x8003D71C",
+        "0x8001B008": "0x8003D72C",
+        "0x8001B00C": "0x8003D73C",
+        "0x8001B010": "0x8003D74C",
+        "0x8001B014": "0x8003D75C",
+        "0x8001B018": "0x8003D76C",
+        "0x8001B01C": "0x8003D77C",
+        "0x8001B020": "0x8003D78C",
+        "0x8001B024": "0x8003D79C",
+        "0x8001B028": "0x8003D7AC",
+        "0x8001B02C": "0x8003D7BC",
+        "0x8001B030": "0x8003D7CC",
+        "0x8001B034": "0x8003D7DC",
+        "0x8001B038": "0x8003D7EC",
+        "0x8001B03C": "0x8003D7FC",
+        "0x8001B040": "0x8003D80C",
+        "0x8001B044": "0x8003D81C",
+        "0x8003D6EC": "0x0C02D712",
+        "0x8003D6FC": "0x0C02CE91",
+        "0x8003D70C": "0x0C02CE91",
+        "0x8003D71C": "0x0C02CE91",
+        "0x8003D72C": "0x0C02CE96",
+        "0x8003D73C": "0x0C02CE9A",
+        "0x8003D74C": "0x0C02CE91",
+        "0x8003D75C": "0x0C02CE9A",
+        "0x8003D76C": "0x0C02CE91",
+        "0x8003D77C": "0x0C02CE91",
+        "0x8003D78C": "0x0C02CE91",
+        "0x8003D79C": "0x0C02CE91",
+        "0x8003D7AC": "0x0C02CE9A",
+        "0x8003D7BC": "0x0C02CE91",
+        "0x8003D7CC": "0x0C02CE91",
+        "0x8003D7DC": "0x0C02CE96",
+        "0x8003D7EC": "0x0C02CE91",
+        "0x8003D7FC": "0x0C02CE9F",
+        "0x8003D80C": "0x0C02CE91",
+        "0x8003D81C": "0x0C02CE91",
+        "0x8003F5D8": "0x0C02D049",
+        "0x8004C670": "0x0C02CF86",
+        "0x80054A64": "0x0C02CF86",
+        "0x8004C680": "0x0C02CF04",
+        "0x8004C690": "0x0C02CF1D",
+        "0x8004C6A0": "0x0C02CF9A",
+        "0x8004C6D0": "0x0C02CFE8",
+        "0x80054AD4": "0x0C02CFE8",
+        "0x800548DC": "0x0C02CEE3",
+        "0x800548EC": "0x0C02CEE3",
+        "0x8005B224": "0x0C02CEE3",
+        "0x800548FC": "0x0C02CEDF",
+        "0x8005499C": "0x0C02CEDF",
+        "0x8005B244": "0x0C02CEDF",
+        "0x8005490C": "0x0C02CEEA",
+        "0x8005491C": "0x0C02CEEE",
+        "0x8005492C": "0x0C02CF0D",
+        "0x8005493C": "0x0C02CF92",
+        "0x8005494C": "0x0C02CEFD",
+        "0x8005495C": "0x0C02CF33",
+        "0x8005496C": "0x0C02CF24",
+        "0x8005497C": "0x0C02CEE5",
+        "0x8005498C": "0x0C02CEED",
+        "0x8005B254": "0x0C02CEED",
+        "0x800549AC": "0x0C02CEFC",
+        "0x800549BC": "0x0C02CEE7",
+        "0x800549CC": "0x0C02CEF4",
+        "0x800549DC": "0x0C02CF4D",
+        "0x80054A24": "0x0C02CF16",
+        "0x80054A34": "0x0C02CF09",
+        "0x80054A44": "0x0C02CFCA",
+        "0x80054A54": "0x0C02CFF7",
+        "0x80054A74": "0x0C02CF17",
+        "0x80054A84": "0x0C02D0D3",
+        "0x80054A94": "0x0C02CF45",
+        "0x80054AA4": "0x0C02CFA2",
+        "0x80054AB4": "0x0C02CF2F",
+        "0x80054AC4": "0x0C02CEFE",
+        "0x80054AE4": "0x0C02CEF3",
+        "0x80054AF4": "0x0C02CF53",
+        "0x80054B04": "0x0C02CF29",
+        "0x80054B14": "0x0C02CF4E",
+        "0x80054B24": "0x0C02CFFA",
+        "0x8005B204": "0x0C02CF3D",
+        "0x8005B214": "0x0C02CF3F",
+        "0x8005B234": "0x0C02CEE2"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL01/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000005",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3B8C": "0x27BDFFD0",
+        "0x800B3C58": "0x27BDFFC0"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL02/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000006",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL03/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000007",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3B7C": "0x27BDFFE0",
+        "0x800B3CF4": "0x27BDFFE0",
+        "0x800B3E18": "0x27BDFFD0"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL04/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000008",
+        "0x800B3A58": "0x27BDFFE0",
+        "0x800B3A5C": "0xAFB10014",
+        "0x800B3BA8": "0x27BDFFF8",
+        "0x800B3CFC": "0x27BDFFE8",
+        "0x800B3FDC": "0x27BDFFC0"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL05/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000009",
+        "0x800B3A68": "0x27BDFFE0",
+        "0x800B3A6C": "0xAFB10014",
+        "0x800B3BF4": "0x27BDFFD8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL06/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x0000000A",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL07/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x0000000B",
+        "0x800B3A68": "0x27BDFFE0",
+        "0x800B3A6C": "0xAFB10014",
+        "0x800B3E48": "0x27BDFFE8",
+        "0x800B434C": "0x27BDFFD8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL08/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x0000000C",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3B88": "0x27BDFFE8",
+        "0x800B3BF4": "0x27BDFFE8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL09/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x0000000D",
+        "0x800B3A44": "0x27BDFFD8",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3CCC": "0x27BDFFF8",
+        "0x800B3E68": "0x27BDFFE8",
+        "0x800B3E88": "0x27BDFF98"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL10/LEVEL.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x0000000E",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3B7C": "0x27BDFFE0",
+        "0x800B3CBC": "0x27BDFFC8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL01/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x0000000F",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL02/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000010",
+        "0x800B3A68": "0x27BDFFB0",
+        "0x800B3A6C": "0xAFB10044",
+        "0x800B3BB4": "0x27BDFFC8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL03/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000011",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3BCC": "0x27BDFFC0"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL04/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000012",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3BF0": "0x27BDFFE8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL05/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000013",
+        "0x800B3A58": "0x27BDFFE0",
+        "0x800B3A5C": "0xAFB10014",
+        "0x800B3CA4": "0x27BDFF90"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL06/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000014",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B3BB8": "0x27BDFFF8",
+        "0x800B3BD0": "0x27BDFFD0"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL07/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000015",
+        "0x800B3A7C": "0x27BDFFE0",
+        "0x800B3A80": "0xAFB10014",
+        "0x800B3BF4": "0x27BDFFE0"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL08/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000016",
+        "0x800B3A44": "0x27BDFFD8",
+        "0x800B3A48": "0xAFB10014",
+        "0x800B4124": "0x27BDFF40"
+      }
+    },
+    {
+      "method": "words",
+      "file": "LEVEL09/LEVEL1.BIN",
+      "base": "0x800B3A40",
+      "file_offset": 0,
+      "values": {
+        "0x800B3A40": "0x00000017",
+        "0x800B3A44": "0x27BDFFE0",
+        "0x800B3A48": "0xAFB10014"
+      }
+    },
+    {
+      "method": "words",
+      "file": "BITS/MEMORY.BIN",
+      "base": "0x800B5828",
+      "file_offset": 0,
+      "values": {
+        "0x800B5828": "0x0000001A",
+        "0x800B5C48": "0x27BDFFD8",
+        "0x800B5C4C": "0xAFB10014",
+        "0x800B9794": "0x27BDFFE8",
+        "0x800B9798": "0x2484FFFF",
+        "0x800BD5F8": "0x27BDFFE0",
+        "0x800BD5FC": "0x24040007"
+      }
+    },
+    {
+      "method": "words",
+      "file": "FMV/FMV.BIN",
+      "base": "0x800B5828",
+      "file_offset": 0,
+      "values": {
+        "0x800B5828": "0x00000019",
+        "0x800B62F8": "0x27BDFFD0",
+        "0x800B62FC": "0xAFB00020",
+        "0x800B9AC4": "0x3C03800D",
+        "0x800B9AC8": "0x2463AF7C",
+        "0x800B9AD8": "0x27BDFFE8",
+        "0x800B9ADC": "0xAFBF0010"
+      }
+    },
+    {
+      "method": "words",
+      "file": "SCES_014.89",
+      "base": "0x80010000",
+      "file_offset": 2048,
+      "values": {
+        "0x8003E87C": "0x2484AE6C",
+        "0x8003E880": "0x3C05800B",
+        "0x8003E884": "0x24A55828",
+        "0x8003F5F8": "0x2484AE6C",
+        "0x8003F5FC": "0x3C05800B",
+        "0x8003F600": "0x24A55828",
+        "0x8003F64C": "0x2484ADFC",
+        "0x8003F650": "0x3C05800B",
+        "0x8003F654": "0x24A55828",
+        "0x8003F670": "0x0C02F57E"
+      }
+    }
+  ],
+  "generic_exclude_files": [
+    {
+      "files": [
+        "BITS/MEMORY.BIN"
+      ],
+      "reason": "Generic prologue fit page-rounds the base to 0x800B5000; this profile pins the loader-established base 0x800B5828."
+    },
+    {
+      "files": [
+        "FMV/FMV.BIN"
+      ],
+      "reason": "Generic prologue fit page-rounds the base to 0x800B5000; this profile pins the loader-established base 0x800B5828."
+    }
+  ],
+  "images": [
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL01/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3B8C",
+        "0x800B3C58"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL02/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL03/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3B7C",
+        "0x800B3CF4",
+        "0x800B3E18"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL04/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A58",
+        "0x800B3BA8",
+        "0x800B3CFC",
+        "0x800B3FDC"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL05/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A68",
+        "0x800B3BF4"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL06/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL07/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A68",
+        "0x800B3E48",
+        "0x800B434C"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL08/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3B88",
+        "0x800B3BF4"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL09/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3CCC",
+        "0x800B3E68",
+        "0x800B3E88"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL10/LEVEL.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3B7C",
+        "0x800B3CBC"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL01/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL02/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A68",
+        "0x800B3BB4"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL03/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3BCC"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL04/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3BF0"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL05/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A58",
+        "0x800B3CA4"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL06/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B3BB8",
+        "0x800B3BD0"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL07/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A7C",
+        "0x800B3BF4"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL08/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44",
+        "0x800B4124"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "LEVEL09/LEVEL1.BIN"
+      ],
+      "load_addr": "0x800B3A40",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B3A44"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "BITS/MEMORY.BIN"
+      ],
+      "load_addr": "0x800B5828",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B5C48",
+        "0x800B9794",
+        "0x800BD5F8"
+      ]
+    },
+    {
+      "method": "fixed_address_files",
+      "files": [
+        "FMV/FMV.BIN"
+      ],
+      "load_addr": "0x800B5828",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "entries": [
+        "0x800B62F8",
+        "0x800B9AC4",
+        "0x800B9AD8"
+      ]
+    }
+  ]
+}
