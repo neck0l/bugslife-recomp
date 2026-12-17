@@ -196,3 +196,7 @@ Further reading: `docs/FEASIBILITY-AND-BLUEPRINT.md`, `docs/IMPLEMENTATION-REPOR
 - OpenBIOS (PCSX-Redux project, MIT license) is bundled in the psxrecomp submodule and staged as `bios/openbios.bin` with `OpenBIOS.LICENSE`.
 - This project's configs, scripts, docs and preview image are under the **PolyForm Noncommercial License 1.0.0**, matching psxrecomp; see [`LICENSE`](LICENSE). Commercial use is not permitted.
 - *A Bug's Life* and related names and assets belong to their respective owners (Disney/Pixar, Sony Computer Entertainment, Traveller's Tales, Take-Two Interactive). This project is unofficial and not affiliated with or endorsed by them.
+
+---
+
+This project is completely free and open-source. If you enjoy it and feel like buying me a coffee, you can optionally tip on [Ko-fi](https://ko-fi.com/neck0l) — zero pressure.
