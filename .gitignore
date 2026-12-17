@@ -46,6 +46,7 @@ generated/
 *.WAV
 *.png
 *.PNG
+!docs/media/*.png
 dist/
 dist_test/
 runs/
