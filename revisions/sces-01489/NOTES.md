@@ -89,9 +89,8 @@ The default repository root remains the USA Rerelease (`SLUS-01538`); see
   A capture-mode run with `--bios openbios.bin` freezes black right after the
   Disney Interactive logo (frame ~1750-2000; frames unchanged through frame 4200),
   the same allocator stall seen in `SLUS-01538` after `DLOGO.STR`.
-- Matching PAL retail BIOS is available read-only at
-  `G:\duckstation-windows-x64-release\bios\scph5502.bin`: 524,288 bytes,
-  SHA-256 `1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09`
+- Matching PAL retail BIOS: 524,288 bytes, SHA-256
+  `1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09`
   (MD5 `32736f17079d0b2b7024407c39bd3050`, CRC32 `D786F0B9`). This matches
   `psxrecomp/bios/SCPH5552.toml` (Sony SCPH-5552 Europe v3.0 01/06/97).
 - The EUR revision links `bios_stems = ["OpenBIOS", "SCPH5552"]`; the retail image
@@ -99,8 +98,8 @@ The default repository root remains the USA Rerelease (`SLUS-01538`); see
   locally to ignored `bios/scph5502.bin`. Runtime log confirms `image=SCPH-5552`,
   `bios_backend=HLE (LLE fallback)  bios_boot=HLE (shell skipped)`.
 - `PSX_SHELLWIN_INTERP=ON` is set for this revision because the SCPH5552 profile
-  carries kernel seeds only (no EU shell seed corpus). No PAL BIOS is missing and
-  `scph5501.bin` is not needed for EUR.
+  carries kernel seeds only (no EU shell seed corpus). `scph5501.bin` is not used
+  for EUR.
 
 ## Build and verification
 

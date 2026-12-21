@@ -1,4 +1,8 @@
-# Build and verification report (v0.1.0-alpha)
+# Build and verification report: USA Rerelease (v0.1.0-alpha)
+
+> Scope: this report records the initial `SLUS-01538` verification at v0.1.0-alpha.
+> Later revisions and the current state (v0.4.0-alpha, including Memory Card
+> save/load) are in `README.md` and `revisions/*/NOTES.md`.
 
 ## Build outputs
 
@@ -99,7 +103,8 @@ Frame timeline (`--capture-from 7250`):
 ## Not verified
 
 * Levels beyond the Training Level, the ending, and every STR/XA sequence.
-* Memory-card save/load, two-player mode, options submenus beyond level select.
+* Memory-card save/load (verified later; see `README.md`), two-player mode,
+  options submenus beyond level select.
 * Static overlay coverage outside the exercised route; uncovered code would use the
   interpreter fallback.
 * OpenBIOS-only operation (still stalls at the `free()` call; no allocator patch is

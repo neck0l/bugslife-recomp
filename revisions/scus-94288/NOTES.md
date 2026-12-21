@@ -8,7 +8,7 @@ The repository root remains the USA Rerelease (`SLUS-01538`); see
 
 - Source image: `Disney-Pixar A Bug's Life (USA).chd` (v5, 483,427,945 bytes,
   SHA-256 `f4dcfe1ce99c5c279fe5432b2238235dc16f5390bbff9ac74f67697809e9a7aa`),
-  read-only on the Desktop; extracted to ignored `analysis/usa_orig/`.
+  extracted to ignored `analysis/usa_orig/`.
 - Track 01: MODE2/2352, 738,285,744 bytes, 313,897 frames (313,897 x 2352), single track;
   321 files, ISO9660 volume ID `A_BUGS_LIFE`, system `PLAYSTATION`.
 - Track 01 digests: MD5 `2c3861a3a568d0e8119693f2117d2e00`, SHA-1 `0bc1a29748d4bd608d076495d085e825574880d1`,
@@ -134,8 +134,7 @@ and all 21 static overlay images were generated fresh from the original `SCUS-94
 - Release build: `CMAKE_BUILD_TYPE=Release`, `PSX_BUILD_MODE=release`, `-O3 -DNDEBUG`,
   PGO off, version `0.3.0-alpha`. Executable 30,460,416 bytes, SHA-256
   `3385d623a1eb14ad2ec872fe81b3d0c71d658d8e77d657e8f43e9e3f525b9296`.
-- Staged to ignored `dist_usa_orig/` (exe SHA-256 matches the build); `dist/` and
-  `dist_eur/` were left untouched.
+- Staged to ignored `dist_usa_orig/` (exe SHA-256 matches the build).
 - Capture-mode verification (`analysis/usa_orig/runs/final_verify`, hidden presenter, 13,000 frames):
   - timeline: Sony Computer Entertainment America Presents -> Disney Interactive /
     Traveller's Tales logos and intro FMV (including "a bug's life" card) -> title screen

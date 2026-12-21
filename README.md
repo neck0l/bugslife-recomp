@@ -19,17 +19,17 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 - Cold boot through the recompiled retail BIOS (SCPH-5501 for USA Rerelease and USA Original, SCPH-5552 for Europe PAL) to the title screen ("a bug's life - Press START button").
 - Intro FMVs (`DLOGO.STR`, `TT.STR`, `INTRO.STR`) with MDEC video and XA audio, plus the attract-mode demo loop when idle at the title.
 - Title -> "Flik's Journey" level select -> Training Level loading and gameplay, with D-pad movement, running animation and camera follow.
-- **USA Rerelease (`SLUS-01538`) and Europe PAL (`SCES-01489`) are verified playable through Level 1 and Memory Card save/load, and USA Original (`SCUS-94288`) is verified through boot, FMVs, title screen, level select and Training Level gameplay in capture mode.** Training Level, FMVs, audio, keyboard/gamepad controls and Memory Card save/load work, and the game plays cleanly.
+- **USA Rerelease (`SLUS-01538`) and Europe PAL (`SCES-01489`) are verified playable through Level 1 and Memory Card save/load, with keyboard and gamepad input.** USA Original (`SCUS-94288`) is verified through boot, FMVs, title screen, level select and Training Level gameplay in capture mode.
 - Non-silent stereo audio output (SPU/XA).
 - 21 code overlays statically compiled into audited variants (4,317 for both USA revisions, 4,319 for Europe PAL); ~99.98% native instruction execution on the verified route.
 
 **Not yet tested / known limits:**
 
-- Levels beyond Level 1 (the remaining later levels), the ending and two-player mode are still untested.
+- Levels beyond Level 1, the ending and two-player mode are still untested.
 - **Cross-region Memory Card saves are not compatible:** a save created on one revision (e.g., USA `SLUS-01538`) appears as a block on another revision (e.g., EUR `SCES-01489` or USA Original `SCUS-94288`), but cannot be loaded.
 - An OpenBIOS-only build stalls after the Disney Interactive FMV (see Technical Notes); a matching retail BIOS (SCPH-5501 for USA Rerelease and USA Original, SCPH-5502/5552 for Europe PAL) is required for the hang-free path.
 - Static overlay coverage is not proven exhaustive; uncovered code falls back to the interpreter at lower speed.
-- Supported disc revisions are USA Rerelease (`SLUS-01538`), Europe PAL (`SCES-01489`) and USA Original (`SCUS-94288`); other revisions or dumps are not supported.
+- Only the three revisions listed above are supported; other revisions and dumps are rejected.
 
 ## Revisions
 
