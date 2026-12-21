@@ -13,12 +13,10 @@ Loader facts encoded here (verified from the main EXE):
 import argparse
 import json
 import os
-import re
 import struct
 
 LEVEL_BASE = 0x800B39A0
 SLOT2_BASE = 0x800B5788
-SLOT2_LIMIT = 0x800B5788
 EXE_BASE = 0x80010000
 EXE_TEXT_OFFSET = 0x800
 DISC_SHA1 = "0f07547e995851f84b1708bee7c85ce182565cc4"
@@ -46,6 +44,11 @@ MEMORY_ENTRIES = [SLOT2_BASE + 0x420, 0x800B96E4, 0x800BD518]
 FMV_ENTRIES = [0x800B6250, 0x800B9A14, 0x800B9A28]
 
 
+def read_file(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
 def word(data, offset):
     return struct.unpack_from("<I", data, offset)[0]
 
@@ -63,7 +66,7 @@ def main():
     args = parser.parse_args()
     root = args.extracted
 
-    exe = open(os.path.join(root, "SLUS_015.38"), "rb").read()
+    exe = read_file(os.path.join(root, "SLUS_015.38"))
     text = exe[EXE_TEXT_OFFSET:EXE_TEXT_OFFSET + 0x72800]
 
     def exe_word(va):
@@ -109,7 +112,7 @@ def main():
 
     # Level overlays at 0x800B39A0.
     for rel, off in OVERLAYS:
-        data = open(os.path.join(root, rel.replace("/", os.sep)), "rb").read()
+        data = read_file(os.path.join(root, rel.replace("/", os.sep)))
         assert word(data, 0) == OVERLAY_IDS[rel], f"unexpected module id in {rel}"
         entry = LEVEL_BASE + off
         assert prologue(word(data, off)), f"no function prologue at entry of {rel}"
@@ -135,7 +138,7 @@ def main():
 
     # MEMORY.BIN and FMV.BIN share slot 0x800B5788.
     for rel, entries in (("BITS/MEMORY.BIN", MEMORY_ENTRIES), ("FMV/FMV.BIN", FMV_ENTRIES)):
-        data = open(os.path.join(root, rel.replace("/", os.sep)), "rb").read()
+        data = read_file(os.path.join(root, rel.replace("/", os.sep)))
         images.append({
             "method": "fixed_address_files", "files": [rel], "load_addr": f"0x{SLOT2_BASE:08X}",
             "allow_missing": True, "supplemental_entries": False,

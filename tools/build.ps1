@@ -66,7 +66,7 @@ function Resolve-Toolchain {
 
 $resolvedToolchain = Resolve-Toolchain -Requested $ToolchainDir
 if (-not $resolvedToolchain -or -not (Test-Path -LiteralPath (Join-Path $resolvedToolchain 'bin\cmake.exe'))) {
-    throw "Toolchain not found. Extract cmake-clang-v1-windows-x64.zip under toolchain\cmake-clang-v1, set PSXRECOMP_TOOLCHAIN_DIR, pass -ToolchainDir, or run tools\BugsLifeBuilder.exe to download the official pack."
+    throw "Toolchain not found. Extract cmake-clang-v1-windows-x64.zip under toolchain\cmake-clang-v1, set PSXRECOMP_TOOLCHAIN_DIR, pass -ToolchainDir, or run dist_builder\BugsLifeBuilder.exe to download the official pack."
 }
 $env:PSXRECOMP_TOOLCHAIN_DIR = $resolvedToolchain
 $env:Path = (Join-Path $resolvedToolchain 'bin') + ';' + $env:Path
@@ -163,9 +163,10 @@ if ($revisionDir) {
 }
 
 if ($DryRun) {
+    $stageArgs = ($stageParams.GetEnumerator() | Sort-Object Name | ForEach-Object { "-$($_.Name) `"$($_.Value)`"" }) -join ' '
     Write-Host ("Prepare: python " + ($prepArgs -join ' '))
     Write-Host ("Build:   python " + ($buildArgs -join ' '))
-    Write-Host ("Stage:   " + (Join-Path $PSScriptRoot 'stage_dist.ps1') + " -DiscCue <prepared-cue> -Bios `"$biosFull`" -BiosFileName $($info.BiosFile) -BiosStem `"$($info.BiosStem)`" -BuildDir `"$buildDir`" -OutDir `"$outFull`"")
+    Write-Host ("Stage:   " + (Join-Path $PSScriptRoot 'stage_dist.ps1') + " " + $stageArgs)
     return
 }
 
