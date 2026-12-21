@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -119,7 +118,6 @@ namespace BugsLifeBuilder
         private TextBox _logBox;
 
         private RevisionInfo _detected;
-        private string _detectedBiosState = "";
         private int _detectSeq;
         private bool _building;
         private bool _cancelRequested;
@@ -383,8 +381,7 @@ namespace BugsLifeBuilder
 
             _discBox.Leave += delegate { StartDetectAsync(); };
             _biosBox.Leave += delegate { ValidateBiosAndRefresh(); };
-            _discBox.TextChanged += delegate { _detected = null; _detectedBiosState = ""; };
-            _biosBox.TextChanged += delegate { _detectedBiosState = ""; };
+            _discBox.TextChanged += delegate { _detected = null; };
             DragEnter += OnDragEnter;
             DragDrop += OnDragDrop;
             if (_repoRoot == null)
@@ -411,7 +408,25 @@ namespace BugsLifeBuilder
         private static string QuoteArg(string value)
         {
             if (value == null) return "\"\"";
-            return "\"" + value.Replace("\"", "\\\"") + "\"";
+            StringBuilder sb = new StringBuilder();
+            sb.Append('"');
+            int backslashes = 0;
+            foreach (char c in value)
+            {
+                if (c == '\\') { backslashes++; continue; }
+                if (c == '"')
+                {
+                    sb.Append('\\', backslashes * 2 + 1);
+                    sb.Append('"');
+                    backslashes = 0;
+                    continue;
+                }
+                if (backslashes > 0) { sb.Append('\\', backslashes); backslashes = 0; }
+                sb.Append(c);
+            }
+            if (backslashes > 0) sb.Append('\\', backslashes * 2);
+            sb.Append('"');
+            return sb.ToString();
         }
 
         private static ProcessStartInfo HiddenPsi(string fileName, string arguments)
@@ -723,7 +738,6 @@ namespace BugsLifeBuilder
             {
                 _detectedLabel.Text = "Detecting disc revision...";
                 _detected = null;
-                _detectedBiosState = "";
                 UpdateLaunchButton();
             });
             ThreadPool.QueueUserWorkItem(delegate
@@ -744,7 +758,6 @@ namespace BugsLifeBuilder
                     Ui(delegate
                     {
                         _detected = null;
-                        _detectedBiosState = "";
                         if (ext == ".chd" && ex.Message.IndexOf("CHD support", StringComparison.OrdinalIgnoreCase) >= 0)
                         {
                             _detectedLabel.Text = "CHD selected - CHD support will be prepared automatically when you build.";
@@ -783,25 +796,21 @@ namespace BugsLifeBuilder
             string bios = _biosBox.Text.Trim();
             if (bios.Length == 0)
             {
-                _detectedBiosState = "select BIOS";
                 _detectedLabel.Text = string.Format("Detected: {0} ({1}) - requires {2} BIOS", _detected.Serial, _detected.Name, _detected.BiosStem);
                 _detectedLabel.ForeColor = Color.Black;
             }
             else if (!File.Exists(bios))
             {
-                _detectedBiosState = "BIOS missing";
                 _detectedLabel.Text = string.Format("Detected: {0} ({1}) - BIOS file not found", _detected.Serial, _detected.Name);
                 _detectedLabel.ForeColor = Color.DarkRed;
             }
             else if (BiosMatches(bios, _detected))
             {
-                _detectedBiosState = "ok";
                 _detectedLabel.Text = string.Format("Detected: {0} ({1}) - BIOS matches {2}", _detected.Serial, _detected.Name, _detected.BiosStem);
                 _detectedLabel.ForeColor = Color.DarkGreen;
             }
             else
             {
-                _detectedBiosState = "mismatch";
                 _detectedLabel.Text = string.Format("Detected: {0} ({1}) - BIOS does not match {2} ({3})", _detected.Serial, _detected.Name, _detected.BiosStem, _detected.BiosFile);
                 _detectedLabel.ForeColor = Color.DarkRed;
             }
@@ -875,7 +884,6 @@ namespace BugsLifeBuilder
             _logBox.Clear();
             SetProgress(0);
             SetStatus("Starting build...");
-            _detectedBiosState = "";
 
             string repo = _repoRoot;
             Thread worker = new Thread(new ThreadStart(delegate { BuildWorker(repo, disc, bios, toolBin == null); }));
@@ -951,15 +959,7 @@ namespace BugsLifeBuilder
                         if (!line.StartsWith("CHD_JSON=")) AppendLog(line);
                     });
                 }
-                RevisionInfo info;
-                try
-                {
-                    info = DetectRevisionSync(repo, disc, true, AppendLog);
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception(ex.Message);
-                }
+                RevisionInfo info = DetectRevisionSync(repo, disc, true, AppendLog);
                 Ui(delegate
                 {
                     _detected = info;
@@ -1025,18 +1025,11 @@ namespace BugsLifeBuilder
                     UpdateLaunchButton();
                     SetStatus("Build complete.");
                 });
-                if (InvokeRequired)
+                bool autoLaunch = false;
+                Invoke(new Action(delegate { autoLaunch = _launchAfterCheck.Checked; }));
+                if (autoLaunch)
                 {
-                    bool auto = false;
-                    Invoke(new Action(delegate { auto = _launchAfterCheck.Checked; }));
-                    if (auto)
-                    {
-                        Thread.Sleep(150);
-                        LaunchStagedGame(false);
-                    }
-                }
-                else if (_launchAfterCheck.Checked)
-                {
+                    Thread.Sleep(150);
                     LaunchStagedGame(false);
                 }
             }
@@ -1089,6 +1082,11 @@ namespace BugsLifeBuilder
             _cancelRequested = true;
             _cancelButton.Enabled = false;
             SetStatus("Cancelling...");
+            KillBuildProcess();
+        }
+
+        private void KillBuildProcess()
+        {
             try
             {
                 Process p = _buildProcess;
@@ -1135,21 +1133,7 @@ namespace BugsLifeBuilder
 
         private void OnFormClosing(object sender, FormClosingEventArgs e)
         {
-            if (_building)
-            {
-                try
-                {
-                    Process p = _buildProcess;
-                    if (p != null && !p.HasExited)
-                    {
-                        ProcessStartInfo psi = new ProcessStartInfo("taskkill", "/PID " + p.Id + " /T /F");
-                        psi.UseShellExecute = false;
-                        psi.CreateNoWindow = true;
-                        Process.Start(psi);
-                    }
-                }
-                catch { }
-            }
+            if (_building) KillBuildProcess();
         }
 
         private void OpenUrl(string url)
