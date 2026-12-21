@@ -1,0 +1,36 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "A Bug's Life",
+  "wikidata": "Q1171293",
+  "system": "PS1",
+  "type": "recomp",
+  "project": "A Bug's Life Recompiled",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "toolchain": "Psxrecomp",
+  "approach": "Static recompilation (MIPS R3000A to C) with native runtime; three regional revisions supported",
+  "original": [
+    {
+      "region": "USA",
+      "revision": "Rerelease",
+      "serial": "SLUS-01538",
+      "sha1": "0f07547e995851f84b1708bee7c85ce182565cc4"
+    },
+    {
+      "region": "Europe",
+      "revision": "PAL",
+      "serial": "SCES-01489",
+      "sha1": "c3c320d234aa256efdba55c23479858163a5ee51"
+    },
+    {
+      "region": "USA",
+      "revision": "Original",
+      "serial": "SCUS-94288",
+      "sha1": "0bc1a29748d4bd608d076495d085e825574880d1"
+    }
+  ],
+  "maintainers": [
+    { "name": "neck0l", "link": "https://github.com/neck0l" }
+  ],
+  "notes": "Public v0.4.0-alpha. USA Rerelease (SLUS-01538) and Europe PAL (SCES-01489) verified playable through Level 1 and Memory Card save/load; USA Original (SCUS-94288) verified through boot, FMVs, title screen, level select and Training Level gameplay. Remaining levels, ending and two-player mode are untested. Matching retail BIOS required (SCPH-5501 for USA, SCPH-5552 for Europe); OpenBIOS stalls after the Disney Interactive FMV."
+}
