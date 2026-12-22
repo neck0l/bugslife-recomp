@@ -91,7 +91,7 @@ Source PNGs are local verification artifacts outside the repository; SHA-1 ident
 Notes on the sources:
 
 - `runs/r_boot3` is the 14,001-VBlank USA Rerelease boot + attract-mode capture (debug build with static overlays linked, 4× internal resolution, SCPH-5501), logged in `docs/IMPLEMENTATION-REPORT.md`: 5,527,545,826 native (99.976%) / 1,313,320 interpreted, 21 PNG at 960×720, `handlers=14002`. Title appears at 7600 with "Press START button" visible; attract-mode demo runs 8800–11600.
-- `runs/dist_verify` is the staged release `dist\BugsLifeRecomp.exe` USA Rerelease run on Windows (RX 7900 XTX): 13,000 frames, 5,173,583,999→5,173,593,999 native (99.977%) / 1,165,120 interpreted, 24 PNG at 960×720, exit 0, 4,226,985 audio samples.
+- `runs/dist_verify` is the staged release `dist\BugsLifeRecomp.exe` USA Rerelease run on Windows (RX 7900 XTX): 13,000 frames, 5,173,593,999 native (99.977%) / 1,165,120 interpreted, 24 PNG at 960×720, exit 0, 4,226,985 audio samples.
 - The Linux frame comes from the published `BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz` (SHA-256 `90072021…54398`), extracted in `psxrecomp-linux:bookworm` and run under Xvfb + Mesa llvmpipe with the USA Rerelease route:
 
 ```bash
