@@ -1,0 +1,860 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "project": "A Bug's Life Recompiled",
+    "game": "A Bug's Life (USA Rerelease · Europe PAL · USA Original)",
+    "serial": "SLUS-01538 · SCES-01489 · SCUS-94288",
+    "region": "NTSC-U + PAL",
+    "arch": "Windows x64 · Linux x86_64",
+    "version": "v0.5.0-alpha",
+    "stage": "pre-release · work in progress",
+    "stage_short": "PRE-RELEASE",
+    "snapshot": "2026-12-22",
+    "data_file": "docs/data/tracker.json",
+    "source_note": "Single source of truth for every tracker number and label on this site. Checked milestones are verified in the v0.5.0-alpha pre-release on the three supported disc revisions; open boxes are not yet tested. That is not a failure: they simply have not been covered by a verification run yet."
+  },
+  "overall": {
+    "percent": 75,
+    "label": "Completion tracker",
+    "summary": "6 of 9 workstreams verified · 3 untested",
+    "note": "Weighted from the workstreams below. Verified workstreams count at their full weight; untested ones count as 0% until a verification run actually covers them. No partial credit is guessed. Linux verification is scripted capture mode under Xvfb + Mesa llvmpipe only, and the matching retail BIOS is required on every platform."
+  },
+  "stats": [
+    {
+      "id": "disc",
+      "label": "Disc revisions verified",
+      "value": "3 / 3",
+      "detail": "SLUS-01538 · SCES-01489 · SCUS-94288 — Track 01 digests, TOC fingerprints and boot EXEs recorded",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "functions",
+      "label": "Recompiled functions",
+      "value": "2,170 / 2,175",
+      "detail": "per revision: USA Rerelease / Europe PAL (USA Original 2,170) · 136 C shards each · 1,423 / 1,428 / 1,423 dispatch entries",
+      "state": "verified",
+      "state_label": "GENERATED"
+    },
+    {
+      "id": "overlays",
+      "label": "Static overlays",
+      "value": "21 / 21",
+      "detail": "19 level overlays + BITS/MEMORY.BIN + FMV/FMV.BIN · 4,317 / 4,319 / 4,317 variants in 22 C files",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "id": "native",
+      "label": "Native guest instructions",
+      "value": "99.977–99.982%",
+      "detail": "Linux capture runs: 5,173,593,999 · 6,222,002,697 · 5,166,692,675 native · 13,001 VBlank rows each",
+      "state": "measured",
+      "state_label": "MEASURED"
+    },
+    {
+      "id": "linux",
+      "label": "Linux x86_64 release",
+      "value": "3 revisions",
+      "detail": "prebuilt tarball: usa-rerelease, eur-pal, usa-original · Xvfb + Mesa llvmpipe software GL only",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "overall",
+      "label": "Overall tracker",
+      "value": "75%",
+      "detail": "Level 1 + Memory Card save/load verified on Windows for USA Rerelease + Europe PAL · Training Level route on Linux for all three · full game pending",
+      "state": "wip",
+      "state_label": "IN PROGRESS"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "disc_revisions",
+      "label": "Disc & boot EXE analysis — all three revisions",
+      "weight": 10,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "USA Rerelease SLUS-01538 (Track 01 720,789,216 B), Europe PAL SCES-01489 (738,299,856 B) and USA Original SCUS-94288 (738,285,744 B): ISO9660 trees, SYSTEM.CNF, boot EXEs, 21 static overlay images per disc, Track 01 digests and TOC fingerprints are recorded in README.md and revisions/*/NOTES.md. The boot EXE of USA Rerelease and USA Original is byte-identical (SLUS_015.38 / SCUS_942.88); every Europe PAL main and overlay binary differs."
+    },
+    {
+      "id": "main_exe",
+      "label": "Boot EXE static recompilation (SLUS_015.38 / SCES_014.89 / SCUS_942.88)",
+      "weight": 10,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "USA Rerelease: 2,170 functions, 136 shards, 1,423 dispatch entries (4,814,256 lines of generated C) · Europe PAL: 2,175 functions, 136 shards, 1,428 dispatch entries (4,815,541 lines), generated fresh from SCES_014.89 · USA Original: 2,170 functions, 136 shards, 1,423 dispatch entries, generated fresh from SCUS_942.88. Each revision links its own code into its own executable."
+    },
+    {
+      "id": "overlays",
+      "label": "21 code overlays statically recompiled & guard-audited",
+      "weight": 15,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "21 fixed-address images per revision (19 level overlays + BITS/MEMORY.BIN + FMV/FMV.BIN) compiled from each disc's own AOT profile into 22 C files: 4,317 variants for USA Rerelease, 4,319 for Europe PAL, 4,317 for USA Original. All guards match the audited input bytes. Full static coverage is not proven: uncovered code falls back to the interpreter at lower speed."
+    },
+    {
+      "id": "win_play",
+      "label": "Windows: USA Rerelease + Europe PAL through Level 1 and Memory Card save/load",
+      "weight": 20,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "Verified playable through Level 1 and Memory Card save/load with keyboard and gamepad input on Windows x64. BugsLifeBuilder.exe builds from your own disc and matching retail BIOS. Cross-region Memory Card saves are not compatible between revisions. v0.5.0-alpha capture smoke: 24 frames byte-identical to the v0.4.0 baseline and a byte-identical WAV."
+    },
+    {
+      "id": "win_capture",
+      "label": "Windows: USA Original boot → FMVs → title → level select → Training Level (capture mode)",
+      "weight": 5,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "analysis/usa_orig/runs/final_verify: 13,000-frame capture, 5,161,275,972 native (99.977%) / 1,193,692 interpreted, 13,001 VBlank rows, 51 PNG at 960x720, 208.35 s non-silent WAV. Logos and intro FMV, title at ~frame 7500, Flik's Journey 7750–8750, Training Level loading 9250–11000, gameplay from 11500, D-pad movement 12000–12400. Interactive play, Level 1 and save/load on USA Original were not exercised."
+    },
+    {
+      "id": "linux_builds",
+      "label": "Linux x86_64 builds — all three revisions, scripted title → level select → Training Level route",
+      "weight": 15,
+      "value": 100,
+      "state": "verified",
+      "state_label": "VERIFIED",
+      "note": "Debian 12, GCC 12.2.0, glibc 2.36, static SDL 3.4.10, retail BIOS backends SCPH-5501 / SCPH-5552. The tarball ships prebuilt executables for usa-rerelease, eur-pal and usa-original. Under Xvfb + Mesa llvmpipe (software OpenGL 4.5), every revision exits 0 with 13,001 VBlank rows, 960x720 captures and non-silent WAV; frames match the Windows baselines within rasterization rounding and the USA Rerelease WAV is byte-identical. Clean-environment tarball runs pass. Hardware GPU, interactive play, Level 1 and save/load are untested on Linux."
+    },
+    {
+      "id": "full_game",
+      "label": "Levels beyond Level 1, ending, two-player mode & full playthrough",
+      "weight": 15,
+      "value": 0,
+      "state": "untested",
+      "state_label": "UNTESTED",
+      "note": "Not yet tested. The Training Level and Level 1 are verified; the remaining story levels, bosses, ending, two-player mode and any full playthrough have not been walked. The 19 level overlays for every level are statically compiled, but compiling them is not the same as playing them."
+    },
+    {
+      "id": "linux_desktop",
+      "label": "Linux on real hardware — GPU, interactive play, Level 1, save/load, .chd/.iso input",
+      "weight": 5,
+      "value": 0,
+      "state": "untested",
+      "state_label": "UNTESTED",
+      "note": "All Linux verification used Xvfb + Mesa llvmpipe software OpenGL and scripted input. Hardware GPU rendering (Mesa or vendor drivers), real audio devices, interactive keyboard/gamepad play, Memory Card save/load, Level 1 and .chd/.iso input through tools/build_linux.py were not exercised; only .cue + .bin was."
+    },
+    {
+      "id": "audio",
+      "label": "Audio by ear — music, voice and XA mixing on real devices",
+      "weight": 5,
+      "value": 0,
+      "state": "untested",
+      "state_label": "UNTESTED",
+      "note": "Captured WAVs are non-silent on Windows and Linux (USA Rerelease 95.85 s, peak 23,198, RMS 1,727.2, byte-identical across both), and the Linux runs used SDL_AUDIODRIVER=dummy. Music, voice and XA mixing have not been reviewed by ear on a real audio device."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "disc_revisions",
+      "label": "Disc analysis — three revisions: Track 01 digests, TOC fingerprints, ISO9660 trees, boot EXEs",
+      "state": "verified",
+      "note": "USA Rerelease SLUS-01538: Track 01 720,789,216 B (306,458 × 2352), MD5 b0cf20c523a858dd2d8d5bb2a1404731, SHA-1 0f07547e995851f84b1708bee7c85ce182565cc4 · Europe PAL SCES-01489: 738,299,856 B (313,903 × 2352), MD5 c66c7352d05da882d68b1d1b2ec9f085, SHA-1 c3c320d234aa256efdba55c23479858163a5ee51 · USA Original SCUS-94288: 738,285,744 B (313,897 × 2352), MD5 2c3861a3a568d0e8119693f2117d2e00, SHA-1 0bc1a29748d4bd608d076495d085e825574880d1. Full digests are in the checksum table below."
+    },
+    {
+      "id": "main_exe",
+      "label": "Boot EXE static recompilation — 2,170 / 2,175 / 2,170 functions across 136 shards",
+      "state": "verified",
+      "note": "USA Rerelease SLUS_015.38: 2,170 functions, 136 shards (4,814,256 lines of C), 1,423 dispatch entries · Europe PAL SCES_014.89: 2,175 functions, 136 shards (4,815,541 lines), 1,428 dispatch entries, generated fresh from the EUR disc · USA Original SCUS_942.88: 2,170 functions, 136 shards, 1,423 dispatch entries, generated fresh from the original disc. USA Rerelease and USA Original share a byte-identical boot EXE (SHA-256 1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20)."
+    },
+    {
+      "id": "overlays",
+      "label": "21 code overlays statically recompiled per revision from each disc's own AOT profile",
+      "state": "verified",
+      "note": "21 fixed-address images (19 level overlays at 0x800B39A0 [USA] / 0x800B3A40 [EUR], plus BITS/MEMORY.BIN and FMV/FMV.BIN at 0x800B5788 / 0x800B5828) → 22 C files per revision: 4,317 variants (USA Rerelease), 4,319 (Europe PAL), 4,317 (USA Original); all guards match the audited input bytes. full_static_coverage_proven: false — uncovered code falls back to the interpreter."
+    },
+    {
+      "id": "cold_boot",
+      "label": "Cold boot through the matching retail BIOS and the intro FMVs",
+      "state": "verified",
+      "note": "USA Rerelease boot capture: Take-Two logo ~frame 750, Disney Interactive FMV DLOGO.STR ~950–1856, Traveller's Tales logo, INTRO.STR scenes, \"a bug's life\" title card at frame 6000. BIOS phase ends at game entry frame 163 (USA Rerelease), 138 (Europe PAL), 166 (USA Original). OpenBIOS-only builds stall after the Disney Interactive FMV, so a matching retail BIOS is required."
+    },
+    {
+      "id": "title_select",
+      "label": "Title screen → \"Flik's Journey\" level select → Training Level loading and start",
+      "state": "verified",
+      "note": "USA Rerelease verified route (runs/dist_verify): title 7250–7500, \"Flik's Journey\" level select with training selected 8000–8750, Training Level loading 9250–11025, start prompt 10000–11000, gameplay from 11500. Boot capture frames 7600/8000 show the title with \"Press START button\"."
+    },
+    {
+      "id": "training_gameplay",
+      "label": "Training Level gameplay — Flik, tutorial ant, \"x6\" sign, HUD, D-pad movement and camera follow",
+      "state": "verified",
+      "note": "Capture frames 11500–12000 show Flik, the tutorial ant and the \"x6\" sign; frames 12250–13000 show Flik running under D-pad input (UP, UP+RIGHT, RIGHT, RIGHT+CROSS) with the camera following. Reproduced on Linux for all three revisions with the same input scripts."
+    },
+    {
+      "id": "win_level1",
+      "label": "Windows: USA Rerelease and Europe PAL playable through Level 1 with keyboard and gamepad",
+      "state": "verified",
+      "note": "README status for v0.5.0-alpha: USA Rerelease (SLUS-01538) and Europe PAL (SCES-01489) are verified playable through Level 1 and Memory Card save/load, with keyboard and gamepad input. Cross-region Memory Card saves are not compatible between revisions. USA Original interactive play and Level 1 were not exercised."
+    },
+    {
+      "id": "win_memcard",
+      "label": "Windows: Memory Card save/load on USA Rerelease and Europe PAL",
+      "state": "verified",
+      "note": "Verified on Windows x64 for USA Rerelease (SLUS-01538) and Europe PAL (SCES-01489) per the v0.5.0-alpha README; not exercised on USA Original or on Linux. A save created on one revision shows up as a block on another revision but cannot be loaded."
+    },
+    {
+      "id": "win_builder",
+      "label": "BugsLifeBuilder.exe — WinForms builder/launcher for all three revisions",
+      "state": "verified",
+      "note": "35,328 B, SHA-256 2ba8eb591abb0074c32f486e6a67d142afef09e619f4e9377abd7cf5164f2aa1. Detects USA Rerelease, Europe PAL or USA Original from the disc, checks the retail BIOS hash, offers to download the portable cmake-clang-v1 toolchain if missing, prepares CHD support, builds BugsLifeRecomp.exe locally and stages it. --self-test and --detect pass for all three revisions."
+    },
+    {
+      "id": "win_usa_orig",
+      "label": "Windows: USA Original boot, FMVs, title, level select and Training Level (capture mode)",
+      "state": "verified",
+      "note": "analysis/usa_orig/runs/final_verify: 13,000-frame capture, 5,161,275,972 native (99.977%) / 1,193,692 interpreted, 13,001 VBlank rows, 51 PNG at 960x720, 208.35 s non-silent WAV. Logos and intro FMV, title ~frame 7500, Flik's Journey 7750–8750, Training Level loading 9250–11000, gameplay from 11500, D-pad movement 12000–12400."
+    },
+    {
+      "id": "win_smoke",
+      "label": "Windows v0.5.0-alpha smoke — builder rebuilt, clean release build, baseline capture",
+      "state": "verified",
+      "note": "tools\\build.ps1 clean-built the USA Rerelease release executable (30,460,416 B, SHA-256 5519a378d4b10243be7b2957b0e72aa77360c370e4207ed7d6143f10838d4aed); a 13,000-frame capture from the staged dist\\ produced 24 frames byte-identical to the v0.4.0 baseline and a byte-identical WAV."
+    },
+    {
+      "id": "linux_builds",
+      "label": "Linux x86_64 builds — Debian 12, GCC 12.2.0, glibc 2.36, static SDL 3.4.10",
+      "state": "verified",
+      "note": "ELF64 PIE executables, ~29 MB each: USA Rerelease 28,981,976 B (SHA-256 4d317dac823eb6692aa651dceb14320e4fb521f3f111570a8b7d2cbd1dea3c1e), Europe PAL 28,979,072 B (d8940cdf7685506dce6f0b5f3ddfd6ec7c711ce36d8cb670526506e64844adfd), USA Original 28,987,680 B (b178ec2da4a1b3e684eaa82d46678bbecf6855ade7bbe89550d57fb1183f92eb). System OpenGL via GLX, zlib, libpng, freetype, harfbuzz, glib; SDL 3.4.10 linked statically. Submodule pins unchanged; no upstream sources patched."
+    },
+    {
+      "id": "linux_capture",
+      "label": "Linux scripted capture run — all three revisions: boot, FMVs, title, level select, Training Level, audio",
+      "state": "verified",
+      "note": "Xvfb + Mesa 22.3.6 llvmpipe (OpenGL 4.5 core), LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=dummy, 13,000 frames, 960x720 captures, retail BIOS per revision. Exit 0, 13,001 VBlank rows, handlers=13002 and non-silent stereo WAV for all three; USA Rerelease WAV byte-identical to Windows (SHA-256 8a4093a0f83ea701174ce60984c82bb3741d2f322373b2e2c0d74f87219b66b0)."
+    },
+    {
+      "id": "linux_package",
+      "label": "Linux release tarball — clean-environment runs of the packaged archive",
+      "state": "verified",
+      "note": "BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz, 36,108,153 B, SHA-256 90072021cd50e4b7a6268e267a4961dee298aa233149ac24db87b98f83154398. Folders usa-rerelease/, eur-pal/, usa-original/ each hold the ELF BugsLifeRecomp, run.sh, configs, mods/, empty saves/ and bundled OpenBIOS files. Each was extracted in a fresh container with env -i and run via run.sh: exit 0, 24/51/51 frames, 13,001 VBlank rows, same instruction counts, non-silent WAV."
+    },
+    {
+      "id": "later_levels",
+      "label": "Levels beyond Level 1 — remaining story levels and bosses",
+      "state": "untested",
+      "note": "Untested. The 19 level overlays are statically compiled for every level, but only the Training Level and Level 1 have been played. Combat, enemies and level completion beyond Level 1 were not exercised."
+    },
+    {
+      "id": "ending_2p",
+      "label": "Ending, credits, two-player mode and a full playthrough",
+      "state": "untested",
+      "note": "Untested — no full playthrough, ending or two-player session has been run."
+    },
+    {
+      "id": "win_usa_orig_play",
+      "label": "Windows: USA Original interactive play, Level 1 and Memory Card save/load",
+      "state": "untested",
+      "note": "Untested — SCUS-94288 is verified through boot, FMVs, title, level select and Training Level in capture mode only."
+    },
+    {
+      "id": "linux_desktop",
+      "label": "Linux desktop: hardware GPU (Mesa or vendor driver), interactive keyboard/gamepad play and real audio devices",
+      "state": "untested",
+      "note": "Untested — every Linux run was scripted capture mode under Xvfb + Mesa llvmpipe with SDL_AUDIODRIVER=dummy on Debian 12."
+    },
+    {
+      "id": "linux_l1_memcard",
+      "label": "Linux: Level 1 and Memory Card save/load",
+      "state": "untested",
+      "note": "Untested — Linux verification stops at Training Level gameplay with D-pad movement."
+    },
+    {
+      "id": "linux_chd_iso",
+      "label": "Linux: .chd and .iso input through tools/build_linux.py",
+      "state": "untested",
+      "note": "Untested — only .cue + .bin was exercised on Linux; .chd input uses the same libchdr helper as Windows."
+    },
+    {
+      "id": "audio_by_ear",
+      "label": "Audio by ear — music, voice and XA mixing on real output devices",
+      "state": "untested",
+      "note": "Untested — captured WAVs are non-silent on Windows and Linux (95.85 s USA Rerelease, peak 23,198, RMS 1,727.2), but nobody has listened to them on real hardware."
+    }
+  ],
+  "overlays": [
+    {
+      "slot": 1,
+      "member": "LEVEL01/LEVEL.BIN",
+      "role": "Level overlay · module id 5 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 1680,
+      "variants": 44,
+      "sha256": "f3b1bef4db67bb10a58ace167941f6e2becc4d8303756a58b5d0ba7601df1c21",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 2,
+      "member": "LEVEL02/LEVEL.BIN",
+      "role": "Level overlay · module id 6 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 4032,
+      "variants": 129,
+      "sha256": "6e5040d0d053ad652ba2ab655af8d2d2731b7a77b704c68a815fc2868449ffed",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 3,
+      "member": "LEVEL03/LEVEL.BIN",
+      "role": "Level overlay · module id 7 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 5036,
+      "variants": 152,
+      "sha256": "fef7bd2a72c5c293b2f164ba1ca195f45c0843c5f19e52cbfdb48fd14fbc59a1",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 4,
+      "member": "LEVEL04/LEVEL.BIN",
+      "role": "Level overlay · module id 8 · entry +0x18",
+      "base": "0x800B39A0",
+      "size": 3068,
+      "variants": 88,
+      "sha256": "a346b8e6a6be4f2d27f7f73cd6dba8b1a96bd079c209d844ef140e2792ffd555",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 5,
+      "member": "LEVEL05/LEVEL.BIN",
+      "role": "Level overlay · module id 9 · entry +0x28",
+      "base": "0x800B39A0",
+      "size": 2400,
+      "variants": 74,
+      "sha256": "93451e022e2613d9c7259e33007000155c8a8a9e2276a008327d42e0c63eba00",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 6,
+      "member": "LEVEL06/LEVEL.BIN",
+      "role": "Level overlay · module id 10 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 1608,
+      "variants": 49,
+      "sha256": "44a914db64074b60421d27f1be844f95d12a6dc4ec5a3f411bb3173548a4d395",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 7,
+      "member": "LEVEL07/LEVEL.BIN",
+      "role": "Level overlay · module id 11 · entry +0x28",
+      "base": "0x800B39A0",
+      "size": 7656,
+      "variants": 246,
+      "sha256": "a19927f5130bf5c8da6777f36aa5501a99dc1363a3f9e55e5997ad712473c4f5",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 8,
+      "member": "LEVEL08/LEVEL.BIN",
+      "role": "Level overlay · module id 12 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 3500,
+      "variants": 79,
+      "sha256": "a0c0ac1da5c3a75296f0d79428ba1155f2f5d1ede3e2dcf9ffaee03fd8d2fec5",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 9,
+      "member": "LEVEL09/LEVEL.BIN",
+      "role": "Level overlay · module id 13 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 5232,
+      "variants": 163,
+      "sha256": "9472fddce759161a887968fe98f1ded3282a4d8a4dc8c72fb27cbcd9c341d879",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 10,
+      "member": "LEVEL10/LEVEL.BIN",
+      "role": "Level overlay · module id 14 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 2080,
+      "variants": 64,
+      "sha256": "3bd80ee77b5ec1e12b458d330450c3963177e15470bc249f7a12fc071d8db928",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 11,
+      "member": "LEVEL01/LEVEL1.BIN",
+      "role": "Level overlay · module id 15 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 2700,
+      "variants": 75,
+      "sha256": "43c80f86eef71a3b51bef593889cfc1a3ef5a766c2eb1fd168b01db570073fd6",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 12,
+      "member": "LEVEL02/LEVEL1.BIN",
+      "role": "Level overlay · module id 16 · entry +0x28",
+      "base": "0x800B39A0",
+      "size": 4272,
+      "variants": 127,
+      "sha256": "71a77ba1f7a0e985f8c5208318eaff7f6054dbf64f22981b5590160c77af97b1",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 13,
+      "member": "LEVEL03/LEVEL1.BIN",
+      "role": "Level overlay · module id 17 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 3184,
+      "variants": 93,
+      "sha256": "24adb413e88885b1614995e241da9961df1dc5e0f81ba5f820c32765918c04c9",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 14,
+      "member": "LEVEL04/LEVEL1.BIN",
+      "role": "Level overlay · module id 18 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 4924,
+      "variants": 150,
+      "sha256": "816667f0ba7ae2b602cc39da7c0b3b4020d1a231651d5b90e6374c66c34f39e6",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 15,
+      "member": "LEVEL05/LEVEL1.BIN",
+      "role": "Level overlay · module id 19 · entry +0x18",
+      "base": "0x800B39A0",
+      "size": 4672,
+      "variants": 131,
+      "sha256": "03b7bc62eae3416421f8fbea634efe28e5940b8496d1a0b0ef42dfb0d90607f2",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 16,
+      "member": "LEVEL06/LEVEL1.BIN",
+      "role": "Level overlay · module id 20 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 1820,
+      "variants": 41,
+      "sha256": "4ea72fd6caaddb287d8eef2086c3b66a74191b6c36ddbeb7feaa1fbf5c8db172",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 17,
+      "member": "LEVEL07/LEVEL1.BIN",
+      "role": "Level overlay · module id 21 · entry +0x3C",
+      "base": "0x800B39A0",
+      "size": 4336,
+      "variants": 168,
+      "sha256": "08272231b91320ebaa6b0a6b91ac50d1d160640769655a318fde86f889040521",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 18,
+      "member": "LEVEL08/LEVEL1.BIN",
+      "role": "Level overlay · module id 22 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 4064,
+      "variants": 169,
+      "sha256": "506abc378359b61c2975b7f829becb32a6c632bf2cf8d55f0bb5146d139db605",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 19,
+      "member": "LEVEL09/LEVEL1.BIN",
+      "role": "Level overlay · module id 23 · entry +0x04",
+      "base": "0x800B39A0",
+      "size": 532,
+      "variants": 11,
+      "sha256": "f38922e876f98d44e483458565a093e37ec97369f121da04d39650958b4f4f88",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 20,
+      "member": "BITS/MEMORY.BIN",
+      "role": "Memory / HUD overlay · slot 2 · entries 0x800B5BA8, 0x800B96E4, 0x800BD518",
+      "base": "0x800B5788",
+      "size": 36448,
+      "variants": 1535,
+      "sha256": "f0f74b6489ff9a357394dc3274a0f2fa134e7b74d814bee285975b593ced67a2",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    },
+    {
+      "slot": 21,
+      "member": "FMV/FMV.BIN",
+      "role": "FMV script + engine overlay · slot 2 · entries 0x800B6250, 0x800B9A14, 0x800B9A28",
+      "base": "0x800B5788",
+      "size": 509800,
+      "variants": 729,
+      "sha256": "a2ba85b4404f55e5b99189513e10959d2c8b99c9ba5c1f5aadcdbc26633f9fc9",
+      "state": "verified",
+      "state_label": "AOT STATIC"
+    }
+  ],
+  "runs": [
+    {
+      "id": "linux_rr",
+      "label": "Linux x86_64 tarball — USA Rerelease scripted route",
+      "dir": "usa-rerelease/ · run.sh",
+      "platform": "Debian 12 · Xvfb + llvmpipe",
+      "bios": "SCPH-5501 (retail)",
+      "frames": "13,001 VBlanks · 24 PNG",
+      "native": "99.977%",
+      "interpreted": "1,165,120",
+      "note": "v0.5.0-alpha Linux tarball, capture 7250..13000 at 960x720. Exit 0, 5,173,593,999 native, handlers=13002, WAV 95.85 s byte-identical to the Windows baseline; frames match within rasterization rounding (max mean abs diff 0.087/255).",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "linux_eur",
+      "label": "Linux x86_64 tarball — Europe PAL scripted route",
+      "dir": "eur-pal/ · run.sh",
+      "platform": "Debian 12 · Xvfb + llvmpipe",
+      "bios": "SCPH-5552 (retail)",
+      "frames": "13,001 VBlanks · 51 PNG",
+      "native": "99.982%",
+      "interpreted": "1,144,540",
+      "note": "capture 500..13000 at 960x720. Exit 0, 6,222,002,697 native, handlers=13002, WAV 251.29 s non-silent. FMV window reaches content earlier than the v0.4.0 Windows capture; title-to-gameplay frames 6750..13000 match (max mean abs diff 0.085/255); audio sample-identical after the FMV window.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "linux_orig",
+      "label": "Linux x86_64 tarball — USA Original scripted route",
+      "dir": "usa-original/ · run.sh",
+      "platform": "Debian 12 · Xvfb + llvmpipe",
+      "bios": "SCPH-5501 (retail)",
+      "frames": "13,001 VBlanks · 51 PNG",
+      "native": "99.977%",
+      "interpreted": "1,172,032",
+      "note": "capture 500..13000 at 960x720. Exit 0, 5,166,692,675 native, handlers=13002, WAV 208.35 s non-silent. FMV window is shifted vs the v0.4.0 Windows baseline (title at 7500 on Linux); frames 7750..13000 match (max mean abs diff 0.088/255); audio sample-identical after the FMV window.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "linux_site",
+      "label": "Linux x86_64 tarball — USA Rerelease re-run for this site's Linux capture",
+      "dir": "site run · run.sh (published tarball)",
+      "platform": "bookworm container · Xvfb + llvmpipe",
+      "bios": "SCPH-5501 (retail)",
+      "frames": "13,001 VBlanks · 24 PNG",
+      "native": "99.977%",
+      "interpreted": "1,165,120",
+      "note": "Fresh extraction of the published tarball (SHA-256 90072021…54398) in psxrecomp-linux:bookworm, ./run.sh --disc /disc/ABugsLife.cue --bios /bios/scph5501.bin --capture-from 7250 --capture-to 13000 --capture-size 960x720: exit 0, 5,173,593,999 native, 4,226,985 audio samples, WAV byte-identical to Windows (8a4093a0…19b66b0); 1 of 24 frames pixel-identical, max mean abs diff 0.0875/255. Source of linux-gameplay.webp (frame 11750).",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "win_rr",
+      "label": "Windows: USA Rerelease verified route (staged dist\\)",
+      "dir": "runs/dist_verify",
+      "platform": "Windows x64 · RX 7900 XTX",
+      "bios": "SCPH-5501 (retail)",
+      "frames": "13,000 · 24 PNG",
+      "native": "99.977%",
+      "interpreted": "1,165,120",
+      "note": "Staged release dist\\BugsLifeRecomp.exe, capture 7250..13000 at 960x720: title, Flik's Journey (training), Training Level loading/start, gameplay, D-pad movement. Source of the level-select, gameplay and running captures on this page.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "win_boot",
+      "label": "Windows: USA Rerelease boot + attract-mode capture (static overlays linked)",
+      "dir": "runs/r_boot3",
+      "platform": "Windows x64 · debug build, 4x internal",
+      "bios": "SCPH-5501 (retail)",
+      "frames": "14,001 · 21 PNG",
+      "native": "99.976%",
+      "interpreted": "1,313,320",
+      "note": "5,527,545,826 native. Title at 7600 with \"Press START button\" visible, idle → loading... at 8400, attract-mode demo gameplay 8800–11600, loop restarts the Disney Interactive FMV around 12400, Traveller's Tales logo at 14000. Source of the title and intro FMV captures on this page.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "win_eur",
+      "label": "Windows: Europe PAL final verification",
+      "dir": "analysis/eur/runs/final_verify",
+      "platform": "Windows x64 · RX 7900 XTX",
+      "bios": "SCPH-5552 (retail)",
+      "frames": "13,001 VBlanks · 51 PNG",
+      "native": "99.979%",
+      "interpreted": "1,311,976",
+      "note": "6,171,814,695 native, 51 PNG 500..13000 at 960x720, WAV 251.29 s non-silent: logos, intro FMV, title, Flik's Journey 6750–7750, Training Level loading/start 8250–10000, gameplay from 10500, movement 11000–11400. Windows baseline for the Linux frame comparison.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "win_orig",
+      "label": "Windows: USA Original final verification",
+      "dir": "analysis/usa_orig/runs/final_verify",
+      "platform": "Windows x64 · RX 7900 XTX",
+      "bios": "SCPH-5501 (retail)",
+      "frames": "13,001 VBlanks · 51 PNG",
+      "native": "99.977%",
+      "interpreted": "1,193,692",
+      "note": "5,161,275,972 native, 51 PNG 500..13000 at 960x720, WAV 208.35 s non-silent: logos, intro FMV, title ~7500, Flik's Journey 7750–8750, Training Level gameplay from 11500, D-pad movement 12000–12400.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "win_boot_eur",
+      "label": "Windows: Europe PAL boot capture",
+      "dir": "analysis/eur/runs/boot",
+      "platform": "Windows x64",
+      "bios": "SCPH-5552 (retail)",
+      "frames": "9,000 · 35 PNG",
+      "native": "99.975%",
+      "interpreted": "1,066,648",
+      "note": "4,282,217,860 native: Sony Computer Entertainment Europe presents, Disney Interactive, Traveller's Tales, intro FMV (\"a bug's life\" card, Walt Disney Pictures / Pixar Animation Studios, ants), title with \"Press START button\" at 6250–6750, attract-mode \"demo\" gameplay 7500–9000.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "usa_rerelease",
+      "name": "USA Rerelease",
+      "serial": "SLUS-01538",
+      "exe": "SLUS_015.38",
+      "video": "NTSC-U · 59.94 Hz",
+      "track01_bytes": 720789216,
+      "sectors": 306458,
+      "volume_id": "ABUGSLIFE",
+      "md5": "b0cf20c523a858dd2d8d5bb2a1404731",
+      "sha1": "0f07547e995851f84b1708bee7c85ce182565cc4",
+      "crc32": "ed6e4cb9",
+      "sha256": "bac14e37fed52cff90a1a92bfa788d4bb66e89c5c8f49b73da2c44888f606e2d",
+      "toc_fp": "51c3531c15de5e5f10354fe7034024ad5b936bca9363fb9e80ecb1e398344d52",
+      "exe_sha256": "1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20",
+      "bios": "SCPH-5501",
+      "bios_sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "functions": 2170,
+      "shards": 136,
+      "dispatch": 1423,
+      "overlay_variants": 4317,
+      "linux_dir": "usa-rerelease/",
+      "windows_dir": "dist\\"
+    },
+    {
+      "id": "eur_pal",
+      "name": "Europe PAL",
+      "serial": "SCES-01489",
+      "exe": "SCES_014.89",
+      "video": "PAL · 49.75 Hz",
+      "track01_bytes": 738299856,
+      "sectors": 313903,
+      "volume_id": "A_BUGS_LIFE",
+      "md5": "c66c7352d05da882d68b1d1b2ec9f085",
+      "sha1": "c3c320d234aa256efdba55c23479858163a5ee51",
+      "crc32": "51f4c8b8",
+      "sha256": "d2b5f0490d6fdb8b6559d5efd165ba7bef3aaf2323a65dcb66cdca541a61fc78",
+      "toc_fp": "d6621b8b672a38d29fb5ac3f372576921be4275976113eade029d50a162c13db",
+      "exe_sha256": "b8c941c954b7842e8e43f9ddecb2dcf5a297423a788cba49a034cb090de43e08",
+      "bios": "SCPH-5502/5552",
+      "bios_sha256": "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09",
+      "functions": 2175,
+      "shards": 136,
+      "dispatch": 1428,
+      "overlay_variants": 4319,
+      "linux_dir": "eur-pal/",
+      "windows_dir": "dist_eur\\"
+    },
+    {
+      "id": "usa_original",
+      "name": "USA Original",
+      "serial": "SCUS-94288",
+      "exe": "SCUS_942.88",
+      "video": "NTSC-U · 59.94 Hz",
+      "track01_bytes": 738285744,
+      "sectors": 313897,
+      "volume_id": "A_BUGS_LIFE",
+      "md5": "2c3861a3a568d0e8119693f2117d2e00",
+      "sha1": "0bc1a29748d4bd608d076495d085e825574880d1",
+      "crc32": "607704bb",
+      "sha256": "2aeafad70d12b1bd0dc63bbb106f22ced4fae070cea8eef9de4f11072e944566",
+      "toc_fp": "e1cd80d457e9fe5ef743e8a635b53ce6ec6cf3e352103cbe5d5bdb415696499a",
+      "exe_sha256": "1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20",
+      "bios": "SCPH-5501",
+      "bios_sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "functions": 2170,
+      "shards": 136,
+      "dispatch": 1423,
+      "overlay_variants": 4317,
+      "linux_dir": "usa-original/",
+      "windows_dir": "dist_usa_orig\\"
+    }
+  ],
+  "release": {
+    "tag": "v0.5.0-alpha",
+    "prerelease": true,
+    "date": "2026-12-22",
+    "url": "https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha",
+    "assets": [
+      "BugsLifeBuilder.exe",
+      "BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz",
+      "bugslife-recomp-v0.5.0-alpha-src.zip",
+      "SHA256SUMS.txt",
+      "RELEASE_MANIFEST.json"
+    ],
+    "sizes": {
+      "BugsLifeBuilder.exe": 35328,
+      "BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz": 36108153,
+      "bugslife-recomp-v0.5.0-alpha-src.zip": 15742917
+    },
+    "sha256": {
+      "BugsLifeBuilder.exe": "2ba8eb591abb0074c32f486e6a67d142afef09e619f4e9377abd7cf5164f2aa1",
+      "BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz": "90072021cd50e4b7a6268e267a4961dee298aa233149ac24db87b98f83154398",
+      "bugslife-recomp-v0.5.0-alpha-src.zip": "0af6661e8680ab859921768713e852b8d2b4e86814c0c863d55f8ecbcb71132a"
+    }
+  },
+  "checksums": [
+    {
+      "item": "USA Rerelease SLUS-01538 — Track 01 (720,789,216 bytes, 306,458 × 2352)",
+      "algo": "MD5",
+      "value": "b0cf20c523a858dd2d8d5bb2a1404731",
+      "copy": true
+    },
+    {
+      "item": "USA Rerelease SLUS-01538 — Track 01",
+      "algo": "SHA-1",
+      "value": "0f07547e995851f84b1708bee7c85ce182565cc4",
+      "copy": true
+    },
+    {
+      "item": "USA Rerelease SLUS-01538 — Track 01",
+      "algo": "SHA-256",
+      "value": "bac14e37fed52cff90a1a92bfa788d4bb66e89c5c8f49b73da2c44888f606e2d",
+      "copy": true
+    },
+    {
+      "item": "USA Rerelease SLUS-01538 — TOC fingerprint",
+      "algo": "SHA-256",
+      "value": "51c3531c15de5e5f10354fe7034024ad5b936bca9363fb9e80ecb1e398344d52",
+      "copy": true
+    },
+    {
+      "item": "Europe PAL SCES-01489 — Track 01 (738,299,856 bytes, 313,903 × 2352)",
+      "algo": "MD5",
+      "value": "c66c7352d05da882d68b1d1b2ec9f085",
+      "copy": true
+    },
+    {
+      "item": "Europe PAL SCES-01489 — Track 01",
+      "algo": "SHA-1",
+      "value": "c3c320d234aa256efdba55c23479858163a5ee51",
+      "copy": true
+    },
+    {
+      "item": "Europe PAL SCES-01489 — Track 01",
+      "algo": "SHA-256",
+      "value": "d2b5f0490d6fdb8b6559d5efd165ba7bef3aaf2323a65dcb66cdca541a61fc78",
+      "copy": true
+    },
+    {
+      "item": "Europe PAL SCES-01489 — TOC fingerprint",
+      "algo": "SHA-256",
+      "value": "d6621b8b672a38d29fb5ac3f372576921be4275976113eade029d50a162c13db",
+      "copy": true
+    },
+    {
+      "item": "USA Original SCUS-94288 — Track 01 (738,285,744 bytes, 313,897 × 2352)",
+      "algo": "MD5",
+      "value": "2c3861a3a568d0e8119693f2117d2e00",
+      "copy": true
+    },
+    {
+      "item": "USA Original SCUS-94288 — Track 01",
+      "algo": "SHA-1",
+      "value": "0bc1a29748d4bd608d076495d085e825574880d1",
+      "copy": true
+    },
+    {
+      "item": "USA Original SCUS-94288 — Track 01",
+      "algo": "SHA-256",
+      "value": "2aeafad70d12b1bd0dc63bbb106f22ced4fae070cea8eef9de4f11072e944566",
+      "copy": true
+    },
+    {
+      "item": "USA Original SCUS-94288 — TOC fingerprint",
+      "algo": "SHA-256",
+      "value": "e1cd80d457e9fe5ef743e8a635b53ce6ec6cf3e352103cbe5d5bdb415696499a",
+      "copy": true
+    },
+    {
+      "item": "Boot EXE SLUS_015.38 / SCUS_942.88 (471,040 bytes, byte-identical)",
+      "algo": "SHA-256",
+      "value": "1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20",
+      "copy": true
+    },
+    {
+      "item": "Boot EXE SCES_014.89 (471,040 bytes)",
+      "algo": "SHA-256",
+      "value": "b8c941c954b7842e8e43f9ddecb2dcf5a297423a788cba49a034cb090de43e08",
+      "copy": true
+    },
+    {
+      "item": "Retail BIOS SCPH-5501 (USA v3.0, 512 KiB) — required for both USA revisions",
+      "algo": "SHA-256",
+      "value": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "copy": true,
+      "note": "CRC32 8D8CB7E4"
+    },
+    {
+      "item": "Retail BIOS SCPH-5502/5552 (Europe v3.0, 512 KiB) — required for Europe PAL",
+      "algo": "SHA-256",
+      "value": "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09",
+      "copy": true,
+      "note": "CRC32 D786F0B9"
+    },
+    {
+      "item": "Release asset BugsLifeBuilder.exe (35,328 bytes)",
+      "algo": "SHA-256",
+      "value": "2ba8eb591abb0074c32f486e6a67d142afef09e619f4e9377abd7cf5164f2aa1",
+      "copy": true,
+      "note": "SHA256SUMS.txt on the v0.5.0-alpha release page"
+    },
+    {
+      "item": "Release archive BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz (36,108,153 bytes)",
+      "algo": "SHA-256",
+      "value": "90072021cd50e4b7a6268e267a4961dee298aa233149ac24db87b98f83154398",
+      "copy": true,
+      "note": "SHA256SUMS.txt on the v0.5.0-alpha release page"
+    },
+    {
+      "item": "Release archive bugslife-recomp-v0.5.0-alpha-src.zip (15,742,917 bytes)",
+      "algo": "SHA-256",
+      "value": "0af6661e8680ab859921768713e852b8d2b4e86814c0c863d55f8ecbcb71132a",
+      "copy": true,
+      "note": "SHA256SUMS.txt on the v0.5.0-alpha release page"
+    },
+    {
+      "item": "Release metadata (SHA256SUMS.txt, RELEASE_MANIFEST.json)",
+      "algo": "SHA-256",
+      "value": null,
+      "copy": false,
+      "note": "Published on the v0.5.0-alpha release page; the manifest lists asset sizes, hashes, tag, commit, toolchain pins and notes."
+    }
+  ]
+}
