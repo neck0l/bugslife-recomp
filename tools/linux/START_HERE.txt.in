@@ -1,0 +1,74 @@
+A Bug's Life - PS1 static recompilation, Linux x86_64 (v@VERSION@)
+====================================================================
+
+This folder holds three prebuilt Linux x86_64 builds of A Bug's Life, one per
+supported disc revision:
+
+  usa-rerelease/   SLUS-01538  USA Rerelease  (needs SCPH-5501 BIOS, scph5501.bin)
+  eur-pal/         SCES-01489  Europe PAL     (needs SCPH-5502/5552 BIOS, scph5502.bin)
+  usa-original/    SCUS-94288  USA Original   (needs SCPH-5501 BIOS, scph5501.bin)
+
+Each build is its own executable: pick the folder that matches your disc.
+No game data, disc image, retail BIOS or generated C is included.
+
+What you need
+-------------
+1. Your own legal disc dump (.cue + .bin) of one of the revisions above.
+   Exact track sizes and checksums are in README.md.
+2. Your own matching retail BIOS image (512 KiB):
+     SCPH-5501 for usa-rerelease/ and usa-original/
+     SCPH-5502 or SCPH-5552 for eur-pal/  (file name scph5502.bin)
+   The SHA-256 checksums are in README.md.
+3. A 64-bit x86_64 Linux desktop with a GL 3.3+ OpenGL driver (Mesa or
+   vendor), glibc 2.35 or newer (built on Debian 12 with glibc 2.36;
+   Debian 12+, Ubuntu 22.04+, SteamOS 3, Fedora 36+), and ALSA or
+   PulseAudio/PipeWire for sound. SDL3 is linked into the executable; it
+   uses the system C/C++ runtime and standard desktop libraries (OpenGL/
+   GLX via libglvnd, zlib, libpng, freetype, harfbuzz, glib, libstdc++).
+
+Quick start (one revision)
+--------------------------
+From this folder, for usa-rerelease/ as the example:
+
+  cd usa-rerelease
+  ./run.sh --disc /path/to/ABugsLife.cue --bios /path/to/scph5501.bin
+
+Or put your files in the default places and run with no arguments:
+
+  cp /path/to/ABugsLife.cue /path/to/ABugsLife.bin usa-rerelease/disc/
+  cp /path/to/scph5501.bin usa-rerelease/bios/
+  ./usa-rerelease/run.sh
+
+Use eur-pal/run.sh with ABugsLifeEur.cue and scph5502.bin for Europe PAL, or
+usa-original/run.sh with ABugsLifeOrig.cue and scph5501.bin for USA Original.
+Each folder has its own default file names; run.sh with no arguments looks for
+disc/<name>.cue and bios/scph5501.bin (or scph5502.bin) inside that folder.
+
+run.sh passes --no-launcher so the game boots straight to the title screen.
+Add --launcher (./run.sh ... --launcher) to open the settings/launcher UI,
+or run ./BugsLifeRecomp directly with --disc and --bios.
+
+Saves and settings stay inside the revision folder (saves/, settings.toml,
+mods/). Memory cards are not shared between revisions.
+
+Controls
+--------
+Keyboard (keybinds.ini): Arrow keys = D-pad, X = Cross, S = Circle,
+Z = Square, A = Triangle, Return = Start, Right Shift = Select,
+Q/W = L1/R1, E/R = L2/R2. A standard SDL/Xbox gamepad works too (input.ini).
+
+Verified in this release
+------------------------
+All three builds were checked in scripted capture mode under Xvfb + Mesa
+llvmpipe software OpenGL (no hardware GPU): boot, FMVs, title screen, "Flik's
+Journey" level select and Training Level gameplay with D-pad movement and
+non-silent audio. Hardware GPU rendering, audio devices, interactive keyboard/
+gamepad play, Level 1 and Memory Card save/load were not exercised on Linux.
+Levels beyond Level 1, the ending and two-player mode are untested on both
+platforms. Windows verification is listed in README.md.
+
+More information
+----------------
+README.md in this folder has the full requirements, verified scope, checksums
+and source build instructions. The project page is
+https://github.com/neck0l/bugslife-recomp

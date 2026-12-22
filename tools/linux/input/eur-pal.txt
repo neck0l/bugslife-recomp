@@ -1,0 +1,12 @@
+# Europe PAL (SCES-01489) scripted route: title -> Flik's Journey -> Training Level -> D-pad movement.
+6350 START
+6380 NONE
+7900 CROSS
+7930 NONE
+10200 CROSS
+10240 NONE
+11000 UP
+11120 UP+RIGHT
+11240 RIGHT
+11300 RIGHT+CROSS
+11400 NONE

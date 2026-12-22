@@ -52,6 +52,7 @@ dist_eur/
 dist_usa_orig/
 dist_builder/
 dist_test/
+dist_release/
 runs/
 logs/
 cache/

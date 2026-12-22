@@ -1,0 +1,12 @@
+# USA Original (SCUS-94288) scripted route: title -> Flik's Journey -> Training Level -> D-pad movement.
+7500 START
+7530 NONE
+8900 CROSS
+8930 NONE
+11200 CROSS
+11240 NONE
+12000 UP
+12120 UP+RIGHT
+12240 RIGHT
+12300 RIGHT+CROSS
+12400 NONE
