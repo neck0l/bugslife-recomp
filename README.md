@@ -1,5 +1,7 @@
 # A Bug's Life - PS1 static recompilation (v0.5.0-alpha)
 
+**Coverage & progress tracker (live): <https://neck0l.github.io/bugslife-recomp/>** — real captures, verified scope, checksums, the 21 static overlays and what is still untested.
+
 Native Windows and Linux x86_64 static recompilation of *A Bug's Life* for the original PlayStation, supporting three disc revisions:
 
 - **USA Rerelease (`SLUS-01538`)**
@@ -13,6 +15,8 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 ![A Bug's Life static recompilation: title screen and Training Level gameplay](docs/media/preview.png)
 
 ## Status at a Glance
+
+**Coverage & Progress Tracker:** [neck0l.github.io/bugslife-recomp](https://neck0l.github.io/bugslife-recomp/) — weighted workstreams, a milestone ledger with evidence, the 21 static overlay images per revision, and the verification runs behind the numbers. Data source: [`docs/data/tracker.json`](docs/data/tracker.json); site notes: [`docs/README.md`](docs/README.md).
 
 **Works now (verified in this alpha):**
 

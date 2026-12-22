@@ -33,6 +33,7 @@
     { "name": "neck0l", "link": "https://github.com/neck0l" }
   ],
   "links": [
+    { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/bugslife-recomp/" },
     { "label": "Release v0.5.0-alpha", "url": "https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha" }
   ],
   "tags": ["linux"],
