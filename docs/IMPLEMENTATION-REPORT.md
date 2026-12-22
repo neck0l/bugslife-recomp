@@ -1,8 +1,10 @@
 # Build and verification report: USA Rerelease (v0.1.0-alpha)
 
 > Scope: this report records the initial `SLUS-01538` verification at v0.1.0-alpha.
-> Later revisions and the current state (v0.4.0-alpha, including Memory Card
-> save/load) are in `README.md` and `revisions/*/NOTES.md`.
+> Later revisions and the current state (v0.5.0-alpha, including Memory Card
+> save/load and Linux x86_64 support) are in `README.md` and
+> `revisions/*/NOTES.md`; the v0.5.0-alpha Linux verification summary is at the
+> end of this file. The v0.1.0-alpha sections are kept as written.
 
 ## Build outputs
 
@@ -109,3 +111,115 @@ Frame timeline (`--capture-from 7250`):
   interpreter fallback.
 * OpenBIOS-only operation (still stalls at the `free()` call; no allocator patch is
   included).
+
+## v0.5.0-alpha Linux verification summary
+
+Added in v0.5.0-alpha. The sections above are the v0.1.0-alpha Windows report and
+are unchanged.
+
+### Environment
+
+- Build and run host: Debian 12 (bookworm) x86_64 container, GCC 12.2.0, CMake
+  3.25.1, Ninja 1.11.1, Python 3.11.2, glibc 2.36, Mesa 22.3.6.
+- Sources: repository tree at v0.5.0-alpha; `psxrecomp` `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f`
+  and `recomp-ui` `6b3e908b713008bcc28b50940aa6af585eab6fdf` (unchanged pins, no
+  patches).
+- Commands: `python3 tools/build_linux.py --disc <cue> --bios <bin> --jobs 14 --out <dir>`
+  for each revision, then `tools/verify_linux.sh --dir <staged> --disc <cue> --bios <bin> --out <capture>`
+  (runs the staged `BugsLifeRecomp` under `xvfb-run -a -s "-screen 0 1280x800x24"`
+  with `LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=dummy`, `--capture-size 960x720`,
+  `--capture-every 250`, `--capture-wav`, `--exit-at-frame 13000`).
+- SDL 3.4.10 is built statically from the pinned release archive during the first
+  CMake configure. Debian 12's Clang 14 cannot compile psxrecomp's C++20 emitters,
+  so `tools/build_linux.py` runs the emitters and runtime with GCC 12 instead. The
+  SDL3 configure required `libxtst-dev` (installed into the build container in
+  addition to the image's existing X11/GL/audio dev packages).
+
+### Build results
+
+| Revision | Recompiled main C | Static overlays | ELF size | ELF SHA-256 |
+|---|---|---|---|---|
+| USA Rerelease `SLUS-01538` | 2,170 functions, 136 shards (4,814,256 lines), 1,423 dispatch entries | 21 images, 4,317 variants in 22 files (19,233,609 B) | 28,981,976 B | `4d317dac823eb6692aa651dceb14320e4fb521f3f111570a8b7d2cbd1dea3c1e` |
+| Europe PAL `SCES-01489` | 2,175 functions, 136 shards (4,815,541 lines), 1,428 dispatch entries | 21 images, 4,319 variants in 22 files (19,245,595 B) | 28,979,072 B | `d8940cdf7685506dce6f0b5f3ddfd6ec7c711ce36d8cb670526506e64844adfd` |
+| USA Original `SCUS-94288` | 2,170 functions, 136 shards (4,814,256 lines), 1,423 dispatch entries | 21 images, 4,317 variants in 22 files (19,233,609 B) | 28,987,680 B | `b178ec2da4a1b3e684eaa82d46678bbecf6855ade7bbe89550d57fb1183f92eb` |
+
+All three are dynamically linked x86-64 PIE ELF executables (`GNU/Linux`), not
+stripped, linking dynamically against `libc`, `libm`, `libstdc++`, `libgcc_s`,
+`libz`, `libpng16`, `libfreetype`, `libharfbuzz`, `libglib-2.0`, `libpcre2-8`,
+`libOpenGL`/`libGLdispatch` (libglvnd); the highest required glibc symbol version
+is `GLIBC_2.35`. SDL3 is statically linked. Static overlay C totals 22 files per
+revision.
+
+### Capture results
+
+Input scripts: `tools/linux/input/usa-rerelease.txt`, `eur-pal.txt`,
+`usa-original.txt` (same frame/button events as the Windows routes).
+
+| Revision | Frames | Result | VBlank rows | Native | Interpreted | Game-thread cost (mean / max) |
+|---|---|---|---|---|---|---|
+| USA Rerelease | 7250..13000 (24 PNG) | exit 0, `NTSC-U (serial SLUS-01538)`, `image=SCPH-5501`, `bios phase end=game_entry frame=163` | 13,001 | 5,173,593,999 (99.977%) | 1,165,120 (0.023%) | 64.7 us / 41,894.5 us |
+| Europe PAL | 500..13000 (51 PNG) | exit 0, `PAL (serial SCES-01489)`, `image=SCPH-5552`, `bios phase end=game_entry frame=138` | 13,001 | 6,222,002,697 (99.982%) | 1,144,540 (0.018%) | 52.2 us / 25,377.1 us |
+| USA Original | 500..13000 (51 PNG) | exit 0, `NTSC-U (serial SCUS-94288)`, `image=SCPH-5501`, `bios phase end=game_entry frame=166` | 13,001 | 5,166,692,675 (99.977%) | 1,172,032 (0.023%) | 50.4 us / 17,977.2 us |
+
+All runs: `OpenGL 4.5 (Core Profile) Mesa 22.3.6; llvmpipe (LLVM 15.0.6, 256 bits)`,
+`present_size=960x720`, `handlers=13002`, `frames_written` equal to the PNG count,
+`audio_samples` 4,226,985 (USA Rerelease), 11,081,990 (Europe PAL) and 9,188,235
+(USA Original) — the same sample counts as the Windows captures. The game-thread
+cost maxima sit on llvmpipe frame uploads; they are CPU software-rasterizer
+stalls, not game-code cost.
+
+### Audio comparison
+
+| Revision | Linux peak / RMS | Windows baseline peak / RMS | Sample-exact comparison |
+|---|---|---|---|
+| USA Rerelease | 23,198 / 1,727.2 | 23,198 / 1,727.2 | Byte-identical WAV, SHA-256 `8a4093a0f83ea701174ce60984c82bb3741d2f322373b2e2c0d74f87219b66b0` |
+| Europe PAL | 23,198 / 1,636.1 | 23,198 / 1,588.9 | Same length (11,081,990 frames, 251.29 s); differs only from 8.53 s to 149.24 s (FMV/XA window), identical afterwards |
+| USA Original | 23,198 / 1,694.4 | 23,198 / 1,689.5 | Same length (9,188,235 frames, 208.35 s); differs only from 8.91 s to 117.07 s (FMV/XA window), identical afterwards |
+
+### Frame comparison against Windows baselines
+
+PNG captures at 960x720 were compared pixel-by-pixel with the Windows reference
+captures (`runs/dist_verify` for USA Rerelease, `analysis/eur/runs/final_verify`
+and `analysis/usa_orig/runs/final_verify` for the other two, captured on Windows
+with an AMD Radeon RX 7900 XTX). Both sides used the same input scripts and
+capture frames.
+
+| Revision | Window compared | Frames | Pixel-identical | Max mean abs diff (/255) | Max pixels differing | Max channel diff |
+|---|---|---|---|---|---|---|
+| USA Rerelease | 7250..13000 (all captured frames) | 24 | 1 | 0.087 | 9.49% | 92 |
+| Europe PAL | 6750..13000 (title, level select, Training Level) | 26 | 1 | 0.085 | 9.33% | 94 |
+| USA Original | 7750..13000 (title, level select, Training Level) | 22 | 1 | 0.088 | 9.49% | 92 |
+
+After the FMV window the Linux captures line up with the Windows content
+frame-for-frame: title screen, "Flik's Journey" level select with `training`
+selected, Training Level loading, Flik and the tutorial NPC with the `x6` sign
+and HUD, and Flik running under D-pad input (also checked visually). The small
+remaining pixel differences are rasterization/blending rounding between Mesa
+llvmpipe and the Windows GPU driver.
+
+In the FMV window (frames 500..6500 for Europe PAL, 500..7500 for USA Original)
+the Linux run reaches FMV content and the title screen earlier than the v0.4.0
+Windows baseline capture (for example Europe PAL frame 1000 already shows FMV
+content on Linux while the Windows baseline is black, and frame 6250 is the
+title screen on Linux while the Windows baseline is still black). The scripted
+route starts after that window (Europe PAL START at 6350, USA Original START at
+7500), and from frame 6500 (Europe PAL) / 7750 (USA Original) onward both
+captures show the same title, level select and gameplay content, so the state
+timeline exercised by the route is aligned. The Windows baseline audio matches
+the Linux audio exactly from the title screen on. This timing difference was
+observed against the existing v0.4.0 captures; it was not re-measured on
+Windows in this round.
+
+### Not verified on Linux
+
+- Hardware GPU rendering (Mesa or vendor drivers), real audio devices, and
+  interactive keyboard/gamepad play; all Linux runs were scripted captures under
+  Xvfb + llvmpipe with dummy audio.
+- Memory Card save/load, Level 1 and progress beyond the Training Level, the
+  ending and two-player mode (Windows status for these is unchanged and listed in
+  `README.md`).
+- Other Linux distributions or glibc versions (the executables require glibc
+  2.35+ and were run on Debian 12 / glibc 2.36 only); `.chd` input through
+  `tools/build_linux.py` was not exercised.
+- `.AppImage`: none was built; the Linux release is a `.tar.gz` of runnable
+  folders.

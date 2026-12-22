@@ -26,6 +26,37 @@ MIPS code, AOT overlay shard and BIOS backend), so the wrapper selects the match
 build instead of combining revisions in one binary. The manual commands below remain
 available for development and for adding future revisions.
 
+## Linux (v0.5.0-alpha)
+
+On Linux x86_64 the same three revisions are built with `tools/build_linux.py`
+(GCC 12+ or Clang 16+, system cmake/ninja, Python 3.11+). It performs the same
+detection, BIOS SHA-256 check, disc preparation, release build and staging, and
+creates the `revisions/<rev>/psxrecomp` symlink automatically:
+
+```bash
+python3 tools/build_linux.py --disc /path/ABugsLife.cue    --bios /path/scph5501.bin   # -> dist/
+python3 tools/build_linux.py --disc /path/ABugsLifeEur.cue --bios /path/scph5502.bin   # -> dist_eur/
+python3 tools/build_linux.py --disc /path/ABugsLifeOrig.cue --bios /path/scph5501.bin  # -> dist_usa_orig/
+```
+
+The staged folders contain the ELF `BugsLifeRecomp` (no `.exe`, no DLLs), the same
+`game.toml`/`settings.toml`/`bios/`/`mods/`/`saves/` layout, `input.ini`,
+`keybinds.ini` and `README.txt`. To produce the combined portable release archive
+(`usa-rerelease/`, `eur-pal/`, `usa-original/`, each with `run.sh`):
+
+```bash
+python3 tools/package_linux.py \
+  --usa-rerelease /path/ABugsLife.cue /path/scph5501.bin \
+  --eur-pal /path/ABugsLifeEur.cue /path/scph5502.bin \
+  --usa-original /path/ABugsLifeOrig.cue /path/scph5501.bin \
+  --jobs 8 --out dist_release/BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz
+```
+
+`tools/verify_linux.sh` replays the scripted capture route (title -> level select ->
+Training Level gameplay) against a staged folder under Xvfb + Mesa llvmpipe. The
+Windows `tools\build.ps1` and `tools\stage_dist.ps1` are unchanged; the manual
+Windows commands below still apply.
+
 ## Layout
 
 ```text
@@ -66,7 +97,8 @@ New-Item -ItemType Junction -Path revisions\sces-01489\psxrecomp -Target psxreco
 # POSIX: ln -s ../../psxrecomp revisions/sces-01489/psxrecomp
 ```
 
-`revisions/*/psxrecomp/` is ignored by Git.
+`revisions/*/psxrecomp/` is ignored by Git. `tools/build_linux.py` creates the
+POSIX symlink itself when it is missing.
 
 ## Build and stage SCES-01489 (Europe PAL)
 

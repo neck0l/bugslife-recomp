@@ -6,9 +6,9 @@
   "type": "recomp",
   "project": "A Bug's Life Recompiled",
   "status": "in-progress",
-  "targets": ["Windows"],
+  "targets": ["Windows", "Linux"],
   "toolchain": "Psxrecomp",
-  "approach": "Static recompilation (MIPS R3000A to C) with native runtime; three regional revisions supported",
+  "approach": "Static recompilation (MIPS R3000A to C) with native runtime; three regional revisions supported on Windows and Linux x86_64",
   "original": [
     {
       "region": "USA",
@@ -32,5 +32,9 @@
   "maintainers": [
     { "name": "neck0l", "link": "https://github.com/neck0l" }
   ],
-  "notes": "Public v0.4.0-alpha. USA Rerelease (SLUS-01538) and Europe PAL (SCES-01489) verified playable through Level 1 and Memory Card save/load; USA Original (SCUS-94288) verified through boot, FMVs, title screen, level select and Training Level gameplay. Remaining levels, ending and two-player mode are untested. Matching retail BIOS required (SCPH-5501 for USA, SCPH-5552 for Europe); OpenBIOS stalls after the Disney Interactive FMV."
+  "links": [
+    { "label": "Release v0.5.0-alpha", "url": "https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha" }
+  ],
+  "tags": ["linux"],
+  "notes": "Public v0.5.0-alpha: Windows and Linux x86_64. Windows verified playable through Level 1 and Memory Card save/load for USA Rerelease (SLUS-01538) and Europe PAL (SCES-01489); USA Original (SCUS-94288) verified through Training Level gameplay. Linux builds for all three revisions verified in scripted capture mode (title, level select, Training Level, audio) under Xvfb + Mesa llvmpipe software OpenGL; hardware GPUs untested. Matching retail BIOS required (SCPH-5501 for USA, SCPH-5552 for Europe); OpenBIOS stalls after the Disney Interactive FMV."
 }

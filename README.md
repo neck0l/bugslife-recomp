@@ -1,6 +1,6 @@
-# A Bug's Life - PS1 static recompilation (v0.4.0-alpha)
+# A Bug's Life - PS1 static recompilation (v0.5.0-alpha)
 
-Native Windows static recompilation of *A Bug's Life* for the original PlayStation, supporting three disc revisions:
+Native Windows and Linux x86_64 static recompilation of *A Bug's Life* for the original PlayStation, supporting three disc revisions:
 
 - **USA Rerelease (`SLUS-01538`)**
 - **Europe PAL (`SCES-01489`)**
@@ -8,7 +8,7 @@ Native Windows static recompilation of *A Bug's Life* for the original PlayStati
 
 Built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). The game's MIPS R3000A code is translated to C, compiled natively, and run against psxrecomp's PS1 hardware layer (OpenGL renderer, SPU, CD-ROM/XA, MDEC, GTE, pads and memory cards).
 
-No game files, BIOS images, generated code or compiled binaries are included in this repository or its releases.
+No game files, BIOS images, generated code or compiled binaries are included in this repository. Release downloads carry the Windows builder (`BugsLifeBuilder.exe`) and a Linux x86_64 archive with prebuilt executables (`BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz`). No release or archive contains a disc image or a retail BIOS dump: you supply your own legal disc and matching retail BIOS.
 
 ![A Bug's Life static recompilation: title screen and Training Level gameplay](docs/media/preview.png)
 
@@ -20,6 +20,7 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 - Intro FMVs (`DLOGO.STR`, `TT.STR`, `INTRO.STR`) with MDEC video and XA audio, plus the attract-mode demo loop when idle at the title.
 - Title -> "Flik's Journey" level select -> Training Level loading and gameplay, with D-pad movement, running animation and camera follow.
 - **USA Rerelease (`SLUS-01538`) and Europe PAL (`SCES-01489`) are verified playable through Level 1 and Memory Card save/load, with keyboard and gamepad input.** USA Original (`SCUS-94288`) is verified through boot, FMVs, title screen, level select and Training Level gameplay in capture mode.
+- **Linux x86_64 (new in v0.5.0-alpha):** prebuilt builds for all three revisions are verified in scripted capture mode under Xvfb + Mesa llvmpipe software OpenGL: boot, FMVs, title screen, "Flik's Journey" level select and Training Level gameplay with D-pad movement and non-silent audio. Interactive keyboard/gamepad play, Level 1 and Memory Card save/load were not exercised on Linux, and hardware GPU rendering is untested; see [Linux](#linux).
 - Non-silent stereo audio output (SPU/XA).
 - 21 code overlays statically compiled into audited variants (4,317 for both USA revisions, 4,319 for Europe PAL); ~99.98% native instruction execution on the verified route.
 
@@ -33,11 +34,11 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 ## Revisions
 
-| Revision | Serial | Boot EXE | Required retail BIOS | Default staged folder |
-|---|---|---|---|---|
-| USA Rerelease | `SLUS-01538` | `SLUS_015.38` | SCPH-5501 (`scph5501.bin`) | `dist\` |
-| Europe PAL | `SCES-01489` | `SCES_014.89` | SCPH-5502/5552 (`scph5502.bin`) | `dist_eur\` |
-| USA Original | `SCUS-94288` | `SCUS_942.88` | SCPH-5501 (`scph5501.bin`) | `dist_usa_orig\` |
+| Revision | Serial | Boot EXE | Required retail BIOS | Default staged folder (Windows / Linux) | Linux release archive folder |
+|---|---|---|---|---|---|
+| USA Rerelease | `SLUS-01538` | `SLUS_015.38` | SCPH-5501 (`scph5501.bin`) | `dist\` / `dist/` | `usa-rerelease/` |
+| Europe PAL | `SCES-01489` | `SCES_014.89` | SCPH-5502/5552 (`scph5502.bin`) | `dist_eur\` / `dist_eur/` | `eur-pal/` |
+| USA Original | `SCUS-94288` | `SCUS_942.88` | SCPH-5501 (`scph5501.bin`) | `dist_usa_orig\` / `dist_usa_orig/` | `usa-original/` |
 
 ## What You Need
 
@@ -49,6 +50,8 @@ No game files, BIOS images, generated code or compiled binaries are included in 
   - **SCPH-5501 (USA v3.0)** for USA Rerelease or USA Original, or
   - **PAL SCPH-5502/5552 (Europe v3.0)** for Europe PAL.
 - **Windows x64:** Python 3.11+ (required for the build pipeline) and .NET Framework 4.x (included with Windows; used to build `BugsLifeBuilder.exe`). Git is optional when using the source zip. The portable Clang/CMake/Ninja toolchain (`cmake-clang-v1-windows-x64.zip` from the `RetroPortingToolKit/RetroPorting-Toolchains` GitHub releases page) is installed automatically by `BugsLifeBuilder.exe` if missing, or can be extracted under `toolchain\cmake-clang-v1`.
+- **Linux x86_64 (prebuilt archive):** a 64-bit x86_64 desktop with OpenGL 3.3 or newer (Mesa or vendor driver), glibc 2.35 or newer (built on Debian 12 / glibc 2.36; Debian 12+, Ubuntu 22.04+, SteamOS 3, Fedora 36+), and ALSA or PulseAudio/PipeWire. The archive ships `run.sh` and the executable; no compiler is needed.
+- **Linux x86_64 (building from source):** Python 3.11+, `gcc`/`g++` 12+ (or Clang 16+), `cmake` 3.20+, `ninja-build`, `git`, and the X11/audio development headers SDL3 needs to build (`libxtst-dev` is the one missing from a typical desktop dev set; see [Linux](#linux)). Network access is needed on the first configure because CMake downloads and builds the pinned SDL 3.4.10 source.
 
 <details>
 <summary>Expected Disc & BIOS Checksums</summary>
@@ -73,7 +76,7 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 ### Step 1 - Download the source first (no Git required)
 
-Download `bugslife-recomp-v0.4.0-alpha-src.zip` from the [v0.4.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.4.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git.
+Download `bugslife-recomp-v0.5.0-alpha-src.zip` from the [v0.5.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git. Linux users who only want to play can skip the build and use the prebuilt archive from the same release (see [Linux](#linux)).
 
 Or clone with submodules:
 
@@ -119,6 +122,119 @@ powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc C:\path\to\ABugsL
 
 Run `dist\BugsLifeRecomp.exe` (USA Rerelease), `dist_eur\BugsLifeRecomp.exe` (Europe PAL) or `dist_usa_orig\BugsLifeRecomp.exe` (USA Original) to boot straight into the game, or add `--launcher` to open the settings/launcher UI. Advanced manual per-revision commands are in `revisions/README.md`.
 
+## Linux
+
+### Play with the prebuilt archive (no compiler needed)
+
+Download `BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz` from the [v0.5.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha), then:
+
+```bash
+tar -xzf BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz
+cd BugsLifeRecomp-0.5.0-alpha-linux-x86_64
+```
+
+The archive holds three runnable folders, one per revision. Each folder contains the ELF executable `BugsLifeRecomp`, `run.sh`, `game.toml`, `settings.toml`, `input.ini`, `keybinds.ini`, `mods/`, an empty `saves/`, `README.txt` and the bundled MIT OpenBIOS files (`bios/openbios.bin`, `bios/OpenBIOS.LICENSE`). No retail BIOS, disc image or generated C is included.
+
+| Folder | Revision | Your disc | Your retail BIOS (512 KiB) |
+|---|---|---|---|
+| `usa-rerelease/` | USA Rerelease `SLUS-01538` | `ABugsLife.cue` + `.bin` | SCPH-5501 -> `bios/scph5501.bin` |
+| `eur-pal/` | Europe PAL `SCES-01489` | `ABugsLifeEur.cue` + `.bin` | SCPH-5502/5552 -> `bios/scph5502.bin` |
+| `usa-original/` | USA Original `SCUS-94288` | `ABugsLifeOrig.cue` + `.bin` | SCPH-5501 -> `bios/scph5501.bin` |
+
+Pick the folder for your disc and run it with your own files:
+
+```bash
+cd usa-rerelease
+./run.sh --disc /path/to/ABugsLife.cue --bios /path/to/scph5501.bin
+
+cd ../eur-pal
+./run.sh --disc /path/to/ABugsLifeEur.cue --bios /path/to/scph5502.bin
+
+cd ../usa-original
+./run.sh --disc /path/to/ABugsLifeOrig.cue --bios /path/to/scph5501.bin
+```
+
+Or copy your files to the default places (`disc/<cue name>` beside its `.bin`, `bios/scph5501.bin` or `bios/scph5502.bin`) and run `./run.sh` with no arguments. `run.sh` passes `--no-launcher` so the game boots straight to the title screen; add `--launcher` to open the settings/launcher UI, or run `./BugsLifeRecomp` directly with `--disc` and `--bios`. Saves, settings and memory cards stay inside the revision folder (`saves/`, `settings.toml`, `mods/`). Exit codes and messages are written to the terminal.
+
+Runtime requirements: x86_64 Linux, glibc 2.35 or newer (built on Debian 12 with glibc 2.36), OpenGL 3.3 or newer through GLX (Mesa or vendor driver), ALSA or PulseAudio/PipeWire for audio. The executable links against standard desktop libraries: `libc`, `libm`, `libstdc++`, `libgcc_s`, `zlib1g`, `libpng16`, `libfreetype`, `libharfbuzz`, `libglib-2.0`, `libpcre2-8`, `libOpenGL`/`libGLdispatch` (libglvnd). SDL 3.4.10 is statically linked into the executable.
+
+### Build from source on Linux
+
+`tools/build_linux.py` mirrors the Windows wrapper: it detects the disc revision from `SYSTEM.CNF`, verifies the BIOS SHA-256, prepares the disc, builds the optimized release executable with the system cmake/ninja/GCC (or Clang 16+) and stages a runnable folder (`dist/`, `dist_eur/` or `dist_usa_orig/`) with the same layout the runtime expects:
+
+```bash
+# USA Rerelease (SLUS-01538) -> writes dist/
+python3 tools/build_linux.py --disc /path/ABugsLife.cue --bios /path/scph5501.bin
+
+# Europe PAL (SCES-01489) -> writes dist_eur/
+python3 tools/build_linux.py --disc /path/ABugsLifeEur.cue --bios /path/scph5502.bin
+
+# USA Original (SCUS-94288) -> writes dist_usa_orig/
+python3 tools/build_linux.py --disc /path/ABugsLifeOrig.cue --bios /path/scph5501.bin
+```
+
+Options: `--out <dir>`, `--jobs N`, `--dry-run`. Run the staged game with `cd dist && ./BugsLifeRecomp` (or `./BugsLifeRecomp --launcher`). On a revision project the tool creates the ignored `revisions/<rev>/psxrecomp` symlink to the shared engine (`../../psxrecomp`) automatically.
+
+Debian 12 / Ubuntu 22.04+ build prerequisites:
+
+```bash
+sudo apt install build-essential cmake ninja-build git python3 libxtst-dev \
+  libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
+  libxss-dev libxinerama-dev libxkbcommon-dev libwayland-dev libegl1-mesa-dev \
+  libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libdbus-1-dev
+```
+
+SDL3 enables every X11/audio backend whose development headers it finds during configure; `libxtst-dev` was the one package missing from the Debian 12 image used for the release build, and the list above is the full set installed there.
+
+The first configure downloads and builds SDL 3.4.10 from source (about a minute), so network access is needed once. Debian 12 ships Clang 14, which cannot compile psxrecomp's C++20 emitters; `tools/build_linux.py` detects Clang older than 16 and runs the build with GCC instead (Clang 16+ is used when present). The build uses your system Python 3.11+ and does not touch the Windows scripts (`tools\build.ps1`, `tools\stage_dist.ps1`).
+
+To build all three revisions and produce the portable release archive (the same layout as the published tarball, with per-revision `run.sh`, placeholder configs and no retail BIOS or disc):
+
+```bash
+python3 tools/package_linux.py \
+  --usa-rerelease /path/ABugsLife.cue /path/scph5501.bin \
+  --eur-pal /path/ABugsLifeEur.cue /path/scph5502.bin \
+  --usa-original /path/ABugsLifeOrig.cue /path/scph5501.bin \
+  --jobs 8 --out dist_release/BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz
+```
+
+`.cue` + `.bin` discs were exercised in this release. `.iso` input goes through the same `prepare_disc.py` path, and `.chd` input uses the same libchdr helper as Windows (`tools/revision_tool.py ensure-chd`); neither `.iso` nor `.chd` input was exercised on Linux here.
+
+### Verified on Linux (v0.5.0-alpha)
+
+All three Linux executables were built from source on Debian 12 (GCC 12.2.0, CMake 3.25.1, Ninja 1.11.1, glibc 2.36, static SDL 3.4.10) and checked in scripted capture mode under Xvfb + Mesa 22.3 llvmpipe software OpenGL (`LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=dummy`), with the retail BIOS and the user's disc supplied at run time. No retail BIOS, disc image or game data is part of the executable or archive beyond what the static recompiler emits from the disc.
+
+Build results (source builds, `tools/build_linux.py`, logs summarized):
+
+| Revision | Recompiled main C | Static overlays | ELF size | ELF SHA-256 |
+|---|---|---|---|---|
+| USA Rerelease `SLUS-01538` | 2,170 functions, 136 shards, 1,423 dispatch entries | 21 images, 4,317 variants in 22 files (19.2 MB) | 28,981,976 B | `4d317dac823eb6692aa651dceb14320e4fb521f3f111570a8b7d2cbd1dea3c1e` |
+| Europe PAL `SCES-01489` | 2,175 functions, 136 shards, 1,428 dispatch entries | 21 images, 4,319 variants in 22 files (19.2 MB) | 28,979,072 B | `d8940cdf7685506dce6f0b5f3ddfd6ec7c711ce36d8cb670526506e64844adfd` |
+| USA Original `SCUS-94288` | 2,170 functions, 136 shards, 1,423 dispatch entries | 21 images, 4,317 variants in 22 files (19.2 MB) | 28,987,680 B | `b178ec2da4a1b3e684eaa82d46678bbecf6855ade7bbe89550d57fb1183f92eb` |
+
+Capture runs (input scripts in `tools/linux/input/`, run with `tools/verify_linux.sh`; 13,000 frames each, `--capture-size 960x720`, `--capture-every 250`):
+
+| Revision | Route frames captured | Result | Native instructions | Interpreted | Audio (44.1 kHz stereo 16-bit WAV) |
+|---|---|---|---|---|---|
+| USA Rerelease | 7250..13000 (24 frames) | exit 0, `NTSC-U (serial SLUS-01538)`, `image=SCPH-5501`, `handlers=13002` | 5,173,593,999 (99.977%) | 1,165,120 (0.023%) | 95.85 s, peak 23,198, RMS 1,727.2; byte-identical to the Windows baseline |
+| Europe PAL | 500..13000 (51 frames) | exit 0, `PAL (serial SCES-01489)`, `image=SCPH-5552`, `handlers=13002` | 6,222,002,697 (99.982%) | 1,144,540 (0.018%) | 251.29 s, peak 23,198, RMS 1,636.1; same length as Windows, differs only during the FMV window |
+| USA Original | 500..13000 (51 frames) | exit 0, `NTSC-U (serial SCUS-94288)`, `image=SCPH-5501`, `handlers=13002` | 5,166,692,675 (99.977%) | 1,172,032 (0.023%) | 208.35 s, peak 23,198, RMS 1,694.4; same length as Windows, differs only during the FMV window |
+
+Every run logged 13,001 VBlank rows and `bios phase: end=game_entry` at frame 163 (USA Rerelease), 138 (Europe PAL) and 166 (USA Original) on `OpenGL 4.5 (Core Profile) Mesa 22.3.6; llvmpipe (LLVM 15.0.6, 256 bits)`.
+
+Frame timeline, checked against the Windows capture baselines frame-for-frame at 960x720 with the same scripts and capture frames:
+
+- **USA Rerelease:** all 24 captured frames (7250..13000) match the Windows content (title screen, "Flik's Journey" level select, Training Level loading and gameplay, Flik running under D-pad input). One frame is pixel-identical; the rest differ only by rasterization rounding (max mean absolute difference 0.087/255, at most 9.5% of pixels differ, max channel difference 92). The WAV output is byte-identical (SHA-256 `8a4093a0f83ea701174ce60984c82bb3741d2f322373b2e2c0d74f87219b66b0`).
+- **Europe PAL:** frames 6750..13000 (26 frames: title screen, level select, Training Level gameplay and movement) match the Windows content (max mean absolute difference 0.085/255, at most 9.3% of pixels differ, one frame pixel-identical). In the earlier FMV window (frames 500..6500) the Linux run shows FMV content and reaches the title screen earlier than the v0.4.0 Windows capture (for example frame 6250 is already the title screen on Linux and still black on Windows). The audio has the same length and is identical from the title screen on; it differs only between 8.5 s and 149.2 s (FMV window).
+- **USA Original:** frames 7750..13000 (22 frames) match the Windows content (max mean absolute difference 0.088/255, at most 9.5% of pixels differ, one frame pixel-identical). The FMV window (frames 500..7500) is shifted in the same way versus the Windows capture; audio differs only between 8.9 s and 117.1 s and is identical afterwards.
+
+Linux caveats:
+
+- **Software OpenGL only:** all Linux verification used Mesa llvmpipe under Xvfb. Hardware GPU rendering (Mesa or vendor drivers), audio devices and interactive keyboard/gamepad play in a real desktop session were not tested on Linux.
+- **Scripted route only:** verified through boot, FMVs, title screen, "Flik's Journey" level select and Training Level gameplay with D-pad movement (same input scripts as the Windows capture runs). Level 1, Memory Card save/load, the ending and two-player mode were not exercised on Linux. On Windows those remain as listed under Status at a Glance.
+- **Distribution:** the executables require glibc 2.35+ (built on Debian 12, glibc 2.36) and are dynamically linked against the standard libraries listed above. Other distributions with the same glibc or newer are expected to work but were not tested. There is no AppImage or statically linked glibc build.
+- **Prebuilt binaries:** the Linux archive ships executables compiled from the recompilation output (no generated C, disc image or BIOS dump). Building locally with `tools/build_linux.py` produces the same layout from your own files.
+
 ## Controls
 
 | Action | Keyboard | Gamepad (SDL/Xbox layout) |
@@ -130,7 +246,7 @@ Run `dist\BugsLifeRecomp.exe` (USA Rerelease), `dist_eur\BugsLifeRecomp.exe` (Eu
 | Start / Select | `Return` / `Right Shift` | Start / Back |
 | L1 / R1, L2 / R2 | `Q` / `W`, `E` / `R` | LB / RB, LT / RT |
 
-The default maps live in `config/keybinds.ini` and `config/input.ini` and are copied into the staged folder by `tools\stage_dist.ps1`.
+The default maps live in `config/keybinds.ini` and `config/input.ini` and are copied into the staged folder by `tools\stage_dist.ps1` (Windows) and `tools/build_linux.py` (Linux).
 
 ## Technical Notes
 
@@ -174,8 +290,16 @@ The default maps live in `config/keybinds.ini` and `config/input.ini` and are co
 - **USA Original coverage:** 13,000-frame capture of the verified route: 5,161,275,972 native (99.977%) and 1,193,692 interpreted (0.023%) instructions over 13,001 VBlank rows; game-thread cost mean 18.0 microseconds, max 174.3; 44.1 kHz 16-bit stereo WAV non-silent (peak 23,198, RMS 1,689.5).
 - **Renderer:** OpenGL, 2x internal resolution, 1x supersample (staged `settings.toml`); 960x720 presented frames. Running capture mode uses a hidden presenter window.
 - **Media:** Sony STR/MDEC movies with XA audio, `BUGXASTR/AUDIO*.XA` streams, VAB banks (`.VH`/`.VB`), actor `.ALL`/`.ANM` data, `GFX/*.RAW`, `LEVELxx/LEVEL*.DAT/.RAW`, `PAD/PATH*.BIN` and `FMV/FMV.BIN`. USA Rerelease disc: 39 STR movies (352,423,936 bytes) and 5 XA streams (207,783,936 bytes).
-- **Build/tooling:** clang 22.1.8, CMake 3.31.12, Ninja 1.13.2; `psxrecomp` pinned at `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f`, `recomp-ui` at `6b3e908b713008bcc28b50940aa6af585eab6fdf`.
+- **Build/tooling (Windows):** clang 22.1.8, CMake 3.31.12, Ninja 1.13.2; `psxrecomp` pinned at `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f`, `recomp-ui` at `6b3e908b713008bcc28b50940aa6af585eab6fdf`.
+- **Build/tooling (Linux):** Debian 12 x86_64, GCC 12.2.0, CMake 3.25.1, Ninja 1.11.1, Python 3.11.2, glibc 2.36; SDL 3.4.10 built statically from the pinned release archive. The same submodule pins are used; no upstream sources are patched.
 - **GUI builder:** `BugsLifeBuilder.exe` is a small .NET Framework WinForms wrapper built by `tools\build_builder.ps1`. It contains no game code, lifted C, overlays, disc or BIOS data; it detects the revision, checks the BIOS, prepares the toolchain/CHD reader and runs `tools\build.ps1` locally with live progress and auto-launch.
+
+### Linux port (v0.5.0-alpha)
+
+- `tools/build_linux.py` builds and stages one revision per run with system tools; `tools/package_linux.py` builds all three and writes `BugsLifeRecomp-<version>-linux-x86_64.tar.gz` with `usa-rerelease/`, `eur-pal/` and `usa-original/` folders (each with `run.sh`, the ELF `BugsLifeRecomp`, configs, `mods/`, empty `saves/`, bundled OpenBIOS files and `README.txt`).
+- The Linux executables are dynamically linked PIE ELF64 binaries (~29 MB each) with SDL 3.4.10 linked statically and the system OpenGL (`libOpenGL`/`libGLdispatch`), zlib, libpng, freetype, harfbuzz, glib, libstdc++ and libc libraries linked dynamically. Highest required glibc symbol version is `GLIBC_2.35`.
+- Clang 14 from Debian 12 cannot compile psxrecomp's C++20 emitters (a lambda captures a structured binding); `tools/build_linux.py` detects Clang older than 16 and runs both the emitters and the runtime build with GCC 12. CMake's first configure needs the X11/audio dev headers listed under [Linux](#linux) (`libxtst-dev` was the only package missing from the build image).
+- Linux verification uses the same input scripts, frame numbers and `--capture-size 960x720` as the Windows capture runs, under `xvfb-run` with `LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=dummy`; see the `Verified on Linux` section for the measured results.
 
 ### OpenBIOS `free()` stall
 
@@ -191,7 +315,10 @@ revisions/scus-94288/         USA Original revision project (game.toml, title.to
 config/                       default input.ini (gamepad) and keybinds.ini (keyboard)
 docs/                         technical notes, verification report, media/preview.png
 seeds/ghidra_funcs.txt        USA Rerelease main-EXE JAL target seeds (addresses only)
-tools/build.ps1               unified auto-detecting build wrapper (-Disc, -Bios), .cue and .chd
+tools/build.ps1               unified auto-detecting build wrapper for Windows (-Disc, -Bios), .cue and .chd
+tools/build_linux.py          unified auto-detecting build + stage wrapper for Linux x86_64
+tools/package_linux.py        builds all three revisions and writes the portable Linux release tarball
+tools/linux/                  run.sh.in launcher template + START_HERE.txt.in for the Linux archive
 tools/build_builder.ps1       builds the standalone GUI builder (dist_builder/BugsLifeBuilder.exe)
 tools/builder/                BugsLifeBuilder.cs WinForms UI wrapper + README (no game/BIOS data)
 tools/revision_tool.py        revision detection + toolchain/CHD helper for CLI and GUI
@@ -199,7 +326,8 @@ tools/make_aot_profile.py     regenerates the USA aot/overlays.json from an extr
 tools/stage_dist.ps1          stages build/release + DLLs + config into dist/, dist_eur/ or dist_usa_orig/
 tools/runtime-README.txt      notes copied beside the staged USA Rerelease executable
 game.toml, title.toml         USA Rerelease psxrecomp title configuration
-CMakeLists.txt, VERSION       build entry and version (0.4.0-alpha)
+CMakeLists.txt, VERSION       build entry and version (0.5.0-alpha)
+CHANGELOG.md                  per-release summary
 psxrecomp/, recomp-ui/        upstream submodules (pinned)
 ```
 
