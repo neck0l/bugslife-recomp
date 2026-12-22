@@ -1,7 +1,7 @@
 # docs/ — A Bug's Life Recompiled static site (GitHub Pages root)
 
 Static, self-contained site for the **A Bug's Life Recompiled** project (PS1, 1998; USA Rerelease `SLUS-01538`, Europe PAL `SCES-01489`, USA Original `SCUS-94288`).
-No build step, no external fonts, no CDNs, no analytics, no cookies. Target URL: <https://neck0l.github.io/bugslife-recomp/>.
+No build step, no external fonts, no CDNs, no analytics, no cookies. Target URL: <https://nekiklokan.github.io/bugslife-recomp/>.
 
 The two existing technical documents in this folder (`FEASIBILITY-AND-BLUEPRINT.md`, `IMPLEMENTATION-REPORT.md`) and `media/preview.png` are kept in place and are served as static files; the new site does not depend on them.
 
@@ -112,7 +112,7 @@ Run result: exit 0; `disc region NTSC-U (serial SLUS-01538)`, `image=SCPH-5501`,
 
 ## Notes
 
-- External links point at `github.com/neck0l/bugslife-recomp` (repo, releases, release assets), `neck0l.github.io/bugslife-recomp/`, `recomp.fyi/game/a-bugs-life-ps1`, `github.com/RetroPortingToolKit/psxrecomp` and `github.com/RetroPortingToolKit/recomp-ui`.
+- External links point at `github.com/nekiklokan/bugslife-recomp` (repo, releases, release assets), `nekiklokan.github.io/bugslife-recomp/`, `recomp.fyi/game/a-bugs-life-ps1`, `github.com/RetroPortingToolKit/psxrecomp` and `github.com/RetroPortingToolKit/recomp-ui`.
 - Only `.webp` and `.svg` images are added to `docs/` by the site; `media/preview.png` predates the site and is kept as-is.
 - `docs/media/*.webp` are real game captures and remain the property of their respective owners; the project is an unofficial fan project and ships no game data or BIOS image.
 - `index.html` is plain HTML + CSS + one small script; there are no cookies, analytics, external fonts, CDN assets or remote images. The only network request is the same-origin `data/tracker.json` fetch.

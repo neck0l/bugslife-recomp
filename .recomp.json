@@ -30,11 +30,11 @@
     }
   ],
   "maintainers": [
-    { "name": "neck0l", "link": "https://github.com/neck0l" }
+    { "name": "nekiklokan", "link": "https://github.com/nekiklokan" }
   ],
   "links": [
-    { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/bugslife-recomp/" },
-    { "label": "Release v0.5.0-alpha", "url": "https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha" }
+    { "label": "Coverage & progress tracker", "url": "https://nekiklokan.github.io/bugslife-recomp/" },
+    { "label": "Release v0.5.0-alpha", "url": "https://github.com/nekiklokan/bugslife-recomp/releases/tag/v0.5.0-alpha" }
   ],
   "tags": ["linux"],
   "notes": "Public v0.5.0-alpha: Windows and Linux x86_64. Windows verified playable through Level 1 and Memory Card save/load for USA Rerelease (SLUS-01538) and Europe PAL (SCES-01489); USA Original (SCUS-94288) verified through Training Level gameplay. Linux builds for all three revisions verified in scripted capture mode (title, level select, Training Level, audio) under Xvfb + Mesa llvmpipe software OpenGL; hardware GPUs untested. Matching retail BIOS required (SCPH-5501 for USA, SCPH-5552 for Europe); OpenBIOS stalls after the Disney Interactive FMV."

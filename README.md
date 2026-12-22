@@ -1,6 +1,6 @@
 # A Bug's Life - PS1 static recompilation (v0.5.0-alpha)
 
-**Coverage & progress tracker (live): <https://neck0l.github.io/bugslife-recomp/>** — real captures, verified scope, checksums, the 21 static overlays and what is still untested.
+**Coverage & progress tracker (live): <https://nekiklokan.github.io/bugslife-recomp/>** — real captures, verified scope, checksums, the 21 static overlays and what is still untested.
 
 Native Windows and Linux x86_64 static recompilation of *A Bug's Life* for the original PlayStation, supporting three disc revisions:
 
@@ -16,7 +16,7 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 ## Status at a Glance
 
-**Coverage & Progress Tracker:** [neck0l.github.io/bugslife-recomp](https://neck0l.github.io/bugslife-recomp/) — weighted workstreams, a milestone ledger with evidence, the 21 static overlay images per revision, and the verification runs behind the numbers. Data source: [`docs/data/tracker.json`](docs/data/tracker.json); site notes: [`docs/README.md`](docs/README.md).
+**Coverage & Progress Tracker:** [nekiklokan.github.io/bugslife-recomp](https://nekiklokan.github.io/bugslife-recomp/) — weighted workstreams, a milestone ledger with evidence, the 21 static overlay images per revision, and the verification runs behind the numbers. Data source: [`docs/data/tracker.json`](docs/data/tracker.json); site notes: [`docs/README.md`](docs/README.md).
 
 **Works now (verified in this alpha):**
 
@@ -80,12 +80,12 @@ No game files, BIOS images, generated code or compiled binaries are included in 
 
 ### Step 1 - Download the source first (no Git required)
 
-Download `bugslife-recomp-v0.5.0-alpha-src.zip` from the [v0.5.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git. Linux users who only want to play can skip the build and use the prebuilt archive from the same release (see [Linux](#linux)).
+Download `bugslife-recomp-v0.5.0-alpha-src.zip` from the [v0.5.0-alpha release](https://github.com/nekiklokan/bugslife-recomp/releases/tag/v0.5.0-alpha) and unzip it. The archive contains the full source tree plus the `psxrecomp` and `recomp-ui` submodule contents (no `.git`, no binaries, no game or BIOS files), so you can build without installing Git. Linux users who only want to play can skip the build and use the prebuilt archive from the same release (see [Linux](#linux)).
 
 Or clone with submodules:
 
 ```powershell
-git clone --recurse-submodules https://github.com/neck0l/bugslife-recomp.git bugslife_recomp
+git clone --recurse-submodules https://github.com/nekiklokan/bugslife-recomp.git bugslife_recomp
 cd bugslife_recomp
 ```
 
@@ -130,7 +130,7 @@ Run `dist\BugsLifeRecomp.exe` (USA Rerelease), `dist_eur\BugsLifeRecomp.exe` (Eu
 
 ### Play with the prebuilt archive (no compiler needed)
 
-Download `BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz` from the [v0.5.0-alpha release](https://github.com/neck0l/bugslife-recomp/releases/tag/v0.5.0-alpha), then:
+Download `BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz` from the [v0.5.0-alpha release](https://github.com/nekiklokan/bugslife-recomp/releases/tag/v0.5.0-alpha), then:
 
 ```bash
 tar -xzf BugsLifeRecomp-0.5.0-alpha-linux-x86_64.tar.gz
