@@ -19,12 +19,12 @@ What you need
      SCPH-5501 for usa-rerelease/ and usa-original/
      SCPH-5502 or SCPH-5552 for eur-pal/  (file name scph5502.bin)
    The SHA-256 checksums are in README.md.
-3. A 64-bit x86_64 Linux desktop with a GL 3.3+ OpenGL driver (Mesa or
-   vendor), glibc 2.35 or newer (built on Debian 12 with glibc 2.36;
-   Debian 12+, Ubuntu 22.04+, SteamOS 3, Fedora 36+), and ALSA or
-   PulseAudio/PipeWire for sound. SDL3 is linked into the executable; it
-   uses the system C/C++ runtime and standard desktop libraries (OpenGL/
-   GLX via libglvnd, zlib, libpng, freetype, harfbuzz, glib, libstdc++).
+3. A 64-bit x86_64 Linux desktop with an OpenGL 3.3+ driver (Mesa or vendor),
+   glibc 2.35 or newer (built on Debian 12 with glibc 2.36; Debian 12+,
+   Ubuntu 22.04+, SteamOS 3, Fedora 36+), and ALSA or PulseAudio/PipeWire
+   for sound. SDL3 is linked into the executable; it uses the system C/C++
+   runtime and standard desktop libraries (OpenGL/GLX via libglvnd, zlib,
+   libpng, freetype, harfbuzz, glib, libstdc++).
 
 Quick start (one revision)
 --------------------------

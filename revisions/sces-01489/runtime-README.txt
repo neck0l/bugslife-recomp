@@ -6,16 +6,13 @@ Run
 Windows: double-click BugsLifeRecomp.exe.
 Linux:   run ./BugsLifeRecomp (in the release archive: ./run.sh --disc <cue> --bios <scph5502.bin>).
 
-It boots straight into the game (settings.toml sets skip_launcher = true).
-Add --launcher (BugsLifeRecomp.exe --launcher / ./BugsLifeRecomp --launcher)
-to open the settings/launcher UI instead.
+The game boots straight into the title screen (settings.toml sets skip_launcher = true). Add --launcher (BugsLifeRecomp.exe --launcher / ./BugsLifeRecomp --launcher) to open the settings/launcher UI instead.
 
 This folder does not contain the game or a retail BIOS. It reads:
   * the disc image named in game.toml / settings.toml (a BIN/CUE or CHD dump)
-  * bios/scph5502.bin (your own PAL SCPH-5502/5552 dump; required for stable boot)
+  * bios/scph5502.bin (your own PAL SCPH-5502/5552 dump; required)
 
-The OpenBIOS fallback in bios/openbios.bin is bundled for reference, but this
-title stalls after the Disney Interactive FMV under OpenBIOS's allocator.
+bios/openbios.bin is bundled for reference, but the game stalls after the Disney Interactive FMV under OpenBIOS's allocator. Use the retail BIOS.
 
 Controls
 --------
@@ -24,18 +21,11 @@ Keyboard (keybinds.ini):
   Z = Square                A = Triangle   Return = Start
   Right Shift = Select      Q/W = L1/R1    E/R = L2/R2
 
-Gamepad (input.ini): standard SDL/Xbox layout (left stick/D-pad move,
-A = Cross, B = Circle, X = Square, Y = Triangle, Start, Back).
+Gamepad (input.ini): standard SDL/Xbox layout (left stick/D-pad move, A = Cross, B = Circle, X = Square, Y = Triangle, Start, Back).
 
 Status (v0.5.0-alpha)
 ---------------------
-Verified on Windows: boot to title, intro FMVs, audio, Flik's Journey level
-select, Training Level and Level 1 gameplay with movement input, and Memory
-Card save/load.
-Verified on Linux (scripted capture under Xvfb + Mesa llvmpipe software GL):
-boot to title, FMVs, Flik's Journey level select and Training Level gameplay
-with D-pad movement and non-silent audio. Interactive play, Level 1 and Memory
-Card save/load were not exercised on Linux; hardware GPU rendering is untested.
+Windows: verified through Level 1 and Memory Card save/load (boot, intro FMVs, audio, Flik's Journey level select, Training Level and Level 1 gameplay with movement input).
+Linux (scripted capture under Xvfb + Mesa llvmpipe software GL): boot, FMVs, title, Flik's Journey level select, Training Level gameplay with D-pad movement and non-silent audio. Interactive play, Level 1, Memory Card save/load and hardware GPU rendering were not exercised on Linux.
 Not yet tested: levels beyond Level 1, the ending and two-player mode.
-Cross-region Memory Card saves are not compatible (a Europe PAL save cannot be
-loaded by the USA revisions, or vice versa).
+Cross-region Memory Card saves are not compatible (a Europe PAL save cannot be loaded by the USA revisions, or vice versa).

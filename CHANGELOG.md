@@ -6,11 +6,11 @@ Adds native Linux x86_64 support and prebuilt Linux executables for all three di
 
 ### Added
 
-- Linux x86_64 build and verification for **USA Rerelease (`SLUS-01538`)**, **Europe PAL (`SCES-01489`)** and **USA Original (`SCUS-94288`)**.
+- Linux x86_64 build and verification for USA Rerelease (`SLUS-01538`), Europe PAL (`SCES-01489`) and USA Original (`SCUS-94288`).
 - `tools/build_linux.py`: detects the revision from `SYSTEM.CNF`, verifies the BIOS SHA-256, prepares the disc, builds the release executable with system GCC/CMake/Ninja through `psxrecomp/tools/title.py` and stages `dist/`, `dist_eur/` or `dist_usa_orig/` with the same layout as the Windows wrapper (`BugsLifeRecomp`, `game.toml`, `settings.toml`, `bios/`, `mods/`, `saves/`, `input.ini`, `keybinds.ini`, `README.txt`). Creates the ignored `revisions/<rev>/psxrecomp` symlink automatically. When the system Clang is older than 16 (Debian 12 ships Clang 14, which cannot compile psxrecomp's C++20 emitters) it runs the build with GCC instead.
 - `tools/package_linux.py`: builds all three revisions and writes `BugsLifeRecomp-<version>-linux-x86_64.tar.gz` with `usa-rerelease/`, `eur-pal/` and `usa-original/` folders, each containing the ELF executable, `run.sh`, configs, `mods/`, empty `saves/`, bundled OpenBIOS files and `README.txt`, plus top-level `START_HERE.txt`, `README.md` and `LICENSE`. No retail BIOS, disc image or generated C is packed.
 - `tools/verify_linux.sh` and `tools/linux/input/`: scripted capture route (title -> Flik's Journey level select -> Training Level gameplay with D-pad movement) used to verify the Linux builds under Xvfb + Mesa llvmpipe software OpenGL.
-- Release archive ships prebuilt Linux executables. Windows releases still ship `BugsLifeBuilder.exe` (builds from your own disc and BIOS) and the source zip; the source repository still contains no compiled binaries, game data or BIOS files.
+- Release archive ships prebuilt Linux executables. Windows releases still ship `BugsLifeBuilder.exe` (builds from your own disc and BIOS) and the source zip; the repository still contains no compiled binaries, game data or BIOS files.
 
 ### Verified in this release
 

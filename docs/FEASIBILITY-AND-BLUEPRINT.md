@@ -1,14 +1,13 @@
 # Technical notes: disc, binaries and recompilation blueprint
 
-Target: *A Bug's Life* (USA Rerelease), serial `SLUS-01538`.
-These notes record the binary facts the build depends on and why the overlay profile is
-shaped the way it is.
+Target: *A Bug's Life* (USA Rerelease), serial `SLUS-01538`. These notes record the
+binary facts the build depends on.
 
 ## Disc
 
 * Source used during development: CHD v5, 480,451,065 bytes, logical size 750,214,080
   bytes (306,460 units x 2,448 bytes = 2352 data + 96 subcode), compressed with
-  `cdlz`/`cdzl`/`cdfl`. One track: `MODE2_RAW`, 306,458 frames. No other tracks.
+  `cdlz`/`cdzl`/`cdfl`. One track: `MODE2_RAW`, 306,458 frames; no other tracks.
 * Track 01 extracted: `ABugsLife.bin` (720,789,216 bytes) + `ABugsLife.cue`.
   SHA-1 `0f07547e995851f84b1708bee7c85ce182565cc4`, MD5
   `b0cf20c523a858dd2d8d5bb2a1404731`, CRC32 `ed6e4cb9`.
@@ -31,9 +30,8 @@ text size `0x72800` (`0x80010000..0x80082800`), stack `0x801FFFF0`.
 SHA-256 `1aa28954a1871d0799bf306a5ae746d17b143fce6d1965740f798862be519d20`.
 
 Startup at `0x8005F690` clears `0x80082200..0x800B39A0`, sets `$gp = 0x80081D98`, calls
-`0x80065eec` and `main` at `0x8004FA40`.
-
-Linear disassembly (111,365 instructions, 95% of text words valid):
+`0x80065eec` and `main` at `0x8004FA40`. Linear disassembly (111,365 instructions, 95% of
+text words valid):
 
 * 3,424 `jal` instructions to 1,618 unique targets; 139 `jalr`; 867 `jr`, of which 45 use
   `$t2` and 39 use `$v0` for switch/jump-table dispatch.
@@ -122,7 +120,7 @@ Checked at commit `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f` (2026-12-17).
   CPS.
 * AOT overlay sharding (`tools/aot_overlay_pipeline.py`) supports `fixed_address_files`
   images with explicit entries, guard verification against original disc bytes, and a
-  static linked output (`overlays_static.c` + numbered units via `GAME_OVERLAY_STATIC_C`).
+  static linked output (`overlays_static.c` plus numbered units via `GAME_OVERLAY_STATIC_C`).
   Runtime dispatch picks the matching shard by byte guard; uncovered code falls back to
   the dirty-RAM interpreter.
 * Recompiled BIOS backends: bundled OpenBIOS and retail profiles (`SCPH1001`, `SCPH5501`,
@@ -146,7 +144,7 @@ Checked at commit `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f` (2026-12-17).
 
 ## OpenBIOS `free()` stall and SCPH-5501
 
-With OpenBIOS, the game stalls at frame ~1857, immediately after `DLOGO.STR` finishes.
+With OpenBIOS the game stalls at frame ~1857, right after `DLOGO.STR` finishes.
 Debug-server register sampling showed the main thread at `0x00002254`/`0x000022D0`
 inside OpenBIOS's low-memory kernel while the per-frame pad/sound callbacks kept
 running. Call history and memory inspection placed the caller in `FMV.BIN` at `0x800B74C0`
@@ -156,16 +154,16 @@ OpenBIOS's allocator (`multi_free` in `pcsx-redux/src/mips/openbios/kernel/alloc
 maintains a free list with a marker sentinel. On this call the list walk reached a NULL
 `next` pointer and looped between the scan blocks. Retail PS1 `free()` only sets a bit in
 the block header and uses no list walk, so switching to the recompiled SCPH-5501 kernel
-removed the stall without touching game code. The local SCPH-5501 dump
-(SHA-256 `11052b64...f8a1fef`) matches psxrecomp's `bios/SCPH5501.toml` pin.
+removed the stall without touching game code. The local SCPH-5501 dump (SHA-256
+`11052b64...f8a1fef`) matches psxrecomp's `bios/SCPH5501.toml` pin.
 
 ## Blueprint as built
 
-1. Normalize disc to CUE/BIN; `probe_disc.py` writes `game.toml` and seeds.
+1. Normalize the disc to CUE/BIN; `probe_disc.py` writes `game.toml` and seeds.
 2. Recompile `SLUS_015.38` (2,170 functions, 1,423 dispatch entries).
 3. AOT profile: 19 level overlays at `0x800B39A0`; MEMORY.BIN and FMV.BIN at
    `0x800B5788`; 21 images, 21 records, `strict_bounds`; loader `words` checks on the
-   main EXE, jump table, and each overlay entry. Result: 4,317 static variants in 22 C
+   main EXE, jump table and each overlay entry. Result: 4,317 static variants in 22 C
    files.
 4. Link OpenBIOS + SCPH-5501 backends; generate `overlays_static*.c` during
    `psxrecomp_cli.py generate` via `static_output` and `[build] static_overlays = true`.
