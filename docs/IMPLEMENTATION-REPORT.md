@@ -22,11 +22,11 @@ Components linked into the release build:
 - toolchain: clang 22.1.8, CMake 3.31.12, Ninja 1.13.2
 - upstream commits: `psxrecomp 62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f`, `recomp-ui 6b3e908b713008bcc28b50940aa6af585eab6fdf`
 
-### Verification evidence
+### Capture run
 
 All successful runs select SCPH-5501 (`image=SCPH-5501`, `bios_backend=HLE (LLE fallback)  bios_boot=HLE (shell skipped)`) and identify the disc as `NTSC-U (serial SLUS-01538)`.
 
-Release exe, sidecar config, scripted capture (run from the staged folder; no disc or BIOS flags):
+The staged release exe was run with its sidecar config and no disc or BIOS flags:
 
 ```text
 BugsLifeRecomp.exe --exit-at-frame 13000 --input-script script.txt \
@@ -34,14 +34,7 @@ BugsLifeRecomp.exe --exit-at-frame 13000 --input-script script.txt \
   --capture-wav audio.wav
 ```
 
-Input script: START at frame 7500, CROSS at 8900, CROSS at 11200, then UP / UP+RIGHT / RIGHT / RIGHT+CROSS across frames 12000-12400.
-
-Log results:
-
-- `psxrecomp capture: done frames_written=24 audio_samples=4226985 present_size=960x720 handlers=13002`
-- `guest instructions native=5173593999 (99.977%) interpreted=1165120 (0.023%)`
-- game-thread cost: mean 13.7 us, max 198.9 us per VBlank
-- audio WAV: 16,907,984 bytes, non-silent
+The input script presses START at frame 7500, CROSS at 8900, CROSS at 11200, then UP / UP+RIGHT / RIGHT / RIGHT+CROSS across frames 12000-12400. The run wrote 24 frames at 960x720 from frames 7250-13000 and 4,226,985 audio samples, logged 13002 handlers, and executed 5,173,593,999 native (99.977%) and 1,165,120 interpreted (0.023%) guest instructions. Game-thread cost per VBlank averaged 13.7 us (max 198.9 us), and the 16,907,984-byte WAV was non-silent.
 
 Frame timeline (`--capture-from 7250`):
 
@@ -56,18 +49,9 @@ Frame timeline (`--capture-from 7250`):
 | 11500-12000 | Training Level gameplay (Flik, tutorial NPC, "x6" sign, HUD) |
 | 12250-13000 | Flik running with D-pad input; camera and animations advance |
 
-Boot and intro captures (debug exe, SCPH-5501):
+Boot and intro captures on the debug exe with SCPH-5501: a 6,001-VBlank run shows the Take-Two logo (~frame 750), the Disney Interactive FMV `DLOGO.STR` (~950-1856), the Traveller's Tales logo, `INTRO.STR` scenes and the "a bug's life" title card at frame 6000. A 14,001-VBlank run with static overlays linked reaches the title at frame 7600, shows "loading..." at 8400 when idle, plays the attract-mode demo gameplay from 8800 to 11600 (the 3D demo labeled "demo") and restarts the Disney logo FMV around 12400; it executed 5,527,545,826 native (99.976%) and 1,313,320 interpreted (0.024%) instructions. CD/XA telemetry spans `DLOGO.STR` LBA 182820-185160, `TT.STR` 185160-187560, `INTRO.STR` 109564-118314, `BUGXASTR/AUDIO1..3.XA` at LBAs 188467, 227196 and 263004, `FMV/FMV.BIN` LBA 1336 and `LEVEL01` files from LBA 3453. The 44.1 kHz 16-bit stereo WAV captures peaked at 15,895 / RMS 1,410.2 (153.4 s boot capture) and 23,198 / RMS 844.8 (233.4 s scripted capture).
 
-- 6,001 VBlank capture: Take-Two logo (~frame 750), Disney Interactive FMV `DLOGO.STR` (~950-1856), Traveller's Tales logo, `INTRO.STR` scenes, "a bug's life" title card at frame 6000.
-- 14,001 VBlank capture with static overlays linked: title at frame 7600; idle goes to "loading..." at 8400; attract-mode demo gameplay from 8800 to 11600 (3D demo labeled "demo"); attract loop restarts the Disney logo FMV around 12400. Counts: `native=5527545826 (99.976%) interpreted=1313320 (0.024%)`.
-- Telemetry shows CD/XA streaming across STR and XA files: `DLOGO.STR` LBA 182820-185160, `TT.STR` 185160-187560, `INTRO.STR` 109564-118314, `BUGXASTR/AUDIO1..3.XA` at LBAs 188467, 227196, 263004, `FMV/FMV.BIN` LBA 1336, `LEVEL01` files from LBA 3453.
-- WAV captures: 44.1 kHz 16-bit stereo, peak 15,895 / RMS 1,410.2 (153.4 s boot capture) and peak 23,198 / RMS 844.8 (233.4 s scripted capture).
-
-Interactive no-argument launch:
-
-- Debug-stage test: desktop window "A Bug's Life Recompiled" opened with no arguments; log confirmed `bios/scph5501.bin`, `image=SCPH-5501`, game entry at frame 163.
-- Release `dist` test: process stayed up for the 130 s run with window title "A Bug's Life Recompiled", Responding=True, CPU 31.7 s, working set ~1.50 GB; log showed SCPH-5501 selected and `game_entry frame=163`.
-- Smoke test of the cleaned folder (450 frames): 452 handlers, 451 VBlank rows, mean 13.2 us/VBlank, `native=79978851 (99.779%) interpreted=176808 (0.221%)` during boot.
+Launching with no arguments also works. A debug-stage test opened the desktop window "A Bug's Life Recompiled", loaded `bios/scph5501.bin` with `image=SCPH-5501` and reached game entry at frame 163. A release `dist` run stayed up for the 130 s test with window title "A Bug's Life Recompiled", Responding=True, CPU 31.7 s and working set ~1.50 GB, logging SCPH-5501 and `game_entry frame=163`. A 450-frame smoke test of the cleaned folder logged 452 handlers, 451 VBlank rows, mean 13.2 us/VBlank and 79,988,051 native (99.779%) / 176,808 interpreted (0.221%) instructions during boot.
 
 ### Issues resolved
 
@@ -87,7 +71,7 @@ Interactive no-argument launch:
 - Static overlay coverage outside the exercised route; uncovered code would use the interpreter fallback.
 - OpenBIOS-only operation (still stalls at the `free()` call; no allocator patch is included).
 
-## Linux verification (v0.5.0-alpha)
+## Linux builds and capture runs (v0.5.0-alpha)
 
 Build and run host: Debian 12 (bookworm) x86_64 container, GCC 12.2.0, CMake 3.25.1, Ninja 1.11.1, Python 3.11.2, glibc 2.36, Mesa 22.3.6. Sources at v0.5.0-alpha; `psxrecomp` `62a57fd4c899ce4a632c0f3e44d28c1564bb1f9f` and `recomp-ui` `6b3e908b713008bcc28b50940aa6af585eab6fdf` (unchanged pins, no patches).
 
@@ -103,17 +87,17 @@ Commands: `python3 tools/build_linux.py --disc <cue> --bios <bin> --jobs 14 --ou
 
 All three are dynamically linked, unstripped x86-64 PIE ELF executables (`GNU/Linux`) linking against `libc`, `libm`, `libstdc++`, `libgcc_s`, `libz`, `libpng16`, `libfreetype`, `libharfbuzz`, `libglib-2.0`, `libpcre2-8`, `libOpenGL`/`libGLdispatch` (libglvnd); the highest required glibc symbol version is `GLIBC_2.35`. SDL3 is linked statically. Static overlay C totals 22 files per revision.
 
-### Capture results
+### Capture runs
 
 Input scripts: `tools/linux/input/usa-rerelease.txt`, `eur-pal.txt`, `usa-original.txt` (same frame/button events as the Windows routes).
 
 | Revision | Frames | Result | VBlank rows | Native | Interpreted | Game-thread cost (mean / max) |
 |---|---|---|---|---|---|---|
-| USA Rerelease | 7250..13000 (24 PNG) | exit 0, `NTSC-U (serial SLUS-01538)`, `image=SCPH-5501`, `bios phase end=game_entry frame=163` | 13,001 | 5,173,593,999 (99.977%) | 1,165,120 (0.023%) | 64.7 us / 41,894.5 us |
-| Europe PAL | 500..13000 (51 PNG) | exit 0, `PAL (serial SCES-01489)`, `image=SCPH-5552`, `bios phase end=game_entry frame=138` | 13,001 | 6,222,002,697 (99.982%) | 1,144,540 (0.018%) | 52.2 us / 25,377.1 us |
-| USA Original | 500..13000 (51 PNG) | exit 0, `NTSC-U (serial SCUS-94288)`, `image=SCPH-5501`, `bios phase end=game_entry frame=166` | 13,001 | 5,166,692,675 (99.977%) | 1,172,032 (0.023%) | 50.4 us / 17,977.2 us |
+| USA Rerelease | 7250..13000 (24 PNG) | exit 0, `NTSC-U (serial SLUS-01538)`, `image=SCPH-5501`, game entry at frame 163 | 13,001 | 5,173,593,999 (99.977%) | 1,165,120 (0.023%) | 64.7 us / 41,894.5 us |
+| Europe PAL | 500..13000 (51 PNG) | exit 0, `PAL (serial SCES-01489)`, `image=SCPH-5552`, game entry at frame 138 | 13,001 | 6,222,002,697 (99.982%) | 1,144,540 (0.018%) | 52.2 us / 25,377.1 us |
+| USA Original | 500..13000 (51 PNG) | exit 0, `NTSC-U (serial SCUS-94288)`, `image=SCPH-5501`, game entry at frame 166 | 13,001 | 5,166,692,675 (99.977%) | 1,172,032 (0.023%) | 50.4 us / 17,977.2 us |
 
-All runs: `OpenGL 4.5 (Core Profile) Mesa 22.3.6; llvmpipe (LLVM 15.0.6, 256 bits)`, `present_size=960x720`, `handlers=13002`, `frames_written` equal to the PNG count, `audio_samples` 4,226,985 (USA Rerelease), 11,081,990 (Europe PAL) and 9,188,235 (USA Original) - the same sample counts as the Windows captures. The game-thread cost maxima sit on llvmpipe frame uploads: CPU software-rasterizer stalls, not game-code cost.
+All runs used `OpenGL 4.5 (Core Profile) Mesa 22.3.6; llvmpipe (LLVM 15.0.6, 256 bits)`, presented 960x720 frames, logged 13002 handlers and wrote as many frames as PNG captures. Audio sample counts match the Windows captures: 4,226,985 (USA Rerelease), 11,081,990 (Europe PAL) and 9,188,235 (USA Original). The game-thread cost maxima sit on llvmpipe frame uploads: CPU software-rasterizer stalls, not game-code cost.
 
 ### Audio comparison
 

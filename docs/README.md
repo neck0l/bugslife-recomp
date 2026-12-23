@@ -12,7 +12,7 @@ Static one-page site for A Bug's Life Recompiled, published at <https://nekiklok
 | `data/tracker.json` | Single data source for tracker numbers, labels, workstreams, milestones, the 21 static overlays, verification runs, disc revisions, release info and checksums. |
 | `assets/favicon.svg` | Pixel leaf-and-ladybug favicon. |
 | `tools/sync_fallback.mjs` | Refresh the inline fallback blocks in `index.html` from `data/tracker.json` using `app.js`'s renderers. |
-| `media/*.webp` | Real 960×720 captures converted to WebP (quality 84), with no cropping, scaling or compositing. |
+| `media/*.webp` | 960×720 captures converted to WebP (quality 84), with no cropping, scaling or compositing. |
 | `media/preview.png` | Older two-up composite used by the repository README; not used on the site. |
 
 ## Preview locally
@@ -108,5 +108,5 @@ Do not replace these files with mockups, upscales, composites or generated image
 
 - External links point at `github.com/nekiklokan/bugslife-recomp` (repo, releases, release assets), `nekiklokan.github.io/bugslife-recomp/`, `recomp.fyi/game/a-bugs-life-ps1`, `github.com/RetroPortingToolKit/psxrecomp` and `github.com/RetroPortingToolKit/recomp-ui`.
 - Only `.webp` and `.svg` images are added to `docs/` by the site; `media/preview.png` predates it.
-- `docs/media/*.webp` are real game captures and remain the property of their respective owners; the project is an unofficial fan project.
+- `docs/media/*.webp` are game captures and remain the property of their respective owners; the project is an unofficial fan project.
 - The page is plain HTML, CSS and one script. Its only network request is the same-origin `data/tracker.json` fetch.
